@@ -11,15 +11,6 @@ An **experimental** Svelte 5 port of [bilalgursen/liquid-glass](https://github.c
 - **Repository:** https://github.com/crqch/liquid-glass-sv
 - **License:** MIT
 
-## Experimental status
-
-This package is experimental software. The upstream React kit is the reference; this port is catching up component by component and its API is not frozen.
-
-- Expect breaking changes in props, exports and visual defaults.
-- Pin the exact pre-release version and review the diff before upgrading.
-- Not recommended for production until the package leaves alpha and the experimental label is dropped.
-- Bug reports and parity feedback are welcome in the repository issues.
-
 <p align="center">
   <img src="./docs/demo.gif" alt="Liquid Glass Svelte Demo" />
 </p>
