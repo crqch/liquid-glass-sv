@@ -122,6 +122,7 @@ export { default as GlassPopupAnchor, type GlassPopupAnchorProps } from './glass
 export { default as GlassPopupSurface, type GlassPopupSurfaceProps } from './glass/GlassPopupSurface.svelte'
 export { default as GlassPopupText, type GlassPopupTextProps } from './glass/GlassPopupText.svelte'
 export { default as GlassPopover, type GlassPopoverProps } from './glass/GlassPopover.svelte'
+export { default as GlassPopoverClose, type GlassPopoverCloseProps } from './glass/GlassPopoverClose.svelte'
 export {
   default as GlassSelect,
   type GlassSelectOption,

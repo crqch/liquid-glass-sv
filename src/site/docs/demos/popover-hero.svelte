@@ -1,57 +1,41 @@
 <script lang="ts">
-  import { GlassButton, GlassPopover } from '../../../lib/index'
+  import { GlassPopover, GlassPopoverClose } from '../../../lib/index'
   import Icon from '../Icon.svelte'
 
-  let picked = $state('Nothing picked yet')
+  const times = [
+    { label: 'In an hour', icon: alarmIcon },
+    { label: 'Tonight at 8', icon: moonIcon },
+    { label: 'Tomorrow morning', icon: sunriseIcon },
+  ]
+
+  let picked = $state<string | null>(null)
 </script>
 
 <div class="demo">
   <div aria-hidden="true" class="grid"></div>
-  <GlassPopover triggerLabel="Snooze" title="Snooze until" description="The alarm waits for you." opening="morph">
-    {#snippet children({ close })}
+  <GlassPopover
+    triggerLabel={picked ?? 'Remind me'}
+    triggerIcon={alarmIcon}
+    title="Remind me"
+    description="We will send one notification, then leave you alone."
+    opening="morph"
+  >
+    {#snippet children()}
       <div class="options">
-        <GlassButton
-          size="sm"
-          icon={alarmIcon}
-          iconPosition="start"
-          onclick={() => {
-            picked = 'In an hour'
-            close()
-          }}
-        >
-          In an hour
-        </GlassButton>
-        <GlassButton
-          size="sm"
-          icon={moonIcon}
-          iconPosition="start"
-          onclick={() => {
-            picked = 'Tonight at 8'
-            close()
-          }}
-        >
-          Tonight at 8
-        </GlassButton>
-        <GlassButton
-          size="sm"
-          icon={sunriseIcon}
-          iconPosition="start"
-          onclick={() => {
-            picked = 'Tomorrow morning'
-            close()
-          }}
-        >
-          Tomorrow morning
-        </GlassButton>
+        {#each times as time (time.label)}
+          <GlassPopoverClose onclick={() => (picked = time.label)}>
+            {@render time.icon()}
+            {time.label}
+          </GlassPopoverClose>
+        {/each}
       </div>
     {/snippet}
   </GlassPopover>
-  <p class="status">{picked}</p>
 </div>
 
-{#snippet alarmIcon()}<Icon name="alarm" size={14} />{/snippet}
-{#snippet moonIcon()}<Icon name="moon" size={14} />{/snippet}
-{#snippet sunriseIcon()}<Icon name="sunrise" size={14} />{/snippet}
+{#snippet alarmIcon()}<Icon name="alarm" size={16} />{/snippet}
+{#snippet moonIcon()}<Icon name="moon" size={16} />{/snippet}
+{#snippet sunriseIcon()}<Icon name="sunrise" size={16} />{/snippet}
 
 <style>
   .demo {
@@ -86,14 +70,11 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 0.5rem;
-    margin-top: 0.75rem;
+    gap: 0.375rem;
   }
 
-  .status {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: var(--text-caption);
-    color: var(--muted-foreground);
+  .options :global(.lg-popover-close) {
+    justify-content: flex-start;
+    padding: 0 1rem;
   }
 </style>

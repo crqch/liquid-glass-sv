@@ -1120,18 +1120,22 @@ as documented, and change the look only through props and CSS classes.`,
         type: 'code',
         title: 'snooze.svelte',
         code: `<script lang="ts">
-  import { GlassPopover, GlassButton } from '@crqch/liquid-glass-svelte'
+  import { GlassPopover, GlassPopoverClose } from '@crqch/liquid-glass-svelte'
+  let picked = $state<string | null>(null)
 </script>
 
 <GlassPopover
-  triggerLabel="Snooze"
-  title="Snooze until"
-  description="The alarm waits for you."
+  triggerLabel={picked ?? 'Remind me'}
+  title="Remind me"
+  description="We will send one notification, then leave you alone."
   opening="morph"
 >
-  {#snippet children({ close })}
-    <GlassButton size="sm" onclick={close}>In an hour</GlassButton>
-  {/snippet}
+  <GlassPopoverClose onclick={() => (picked = 'In an hour')}>
+    In an hour
+  </GlassPopoverClose>
+  <GlassPopoverClose onclick={() => (picked = 'Tomorrow morning')}>
+    Tomorrow morning
+  </GlassPopoverClose>
 </GlassPopover>`,
       },
       h('API reference'),
@@ -1139,13 +1143,22 @@ as documented, and change the look only through props and CSS classes.`,
         type: 'props',
         rows: [
           { name: 'triggerLabel', type: 'string', description: 'The trigger\'s label when no custom trigger is given.' },
+          { name: 'triggerIcon', type: 'Snippet', description: 'An icon before the default trigger\'s label. Ignored with a custom `trigger`.' },
           { name: 'title / description', type: 'string | Snippet', description: 'The heading and the line under it.' },
-          { name: 'children', type: 'Snippet<[{ close }]>', description: 'The body; call `close()` to fold it back.' },
+          { name: 'children', type: 'Snippet<[{ close }]>', description: 'The body; `GlassPopoverClose` closes it, or call `close()` yourself.' },
           { name: 'opening', type: "GlassPopupOpening", default: "'morph'", description: '`morph`, `stretch` or `grow`.' },
           { name: 'side / align', type: 'GlassPopupSide / GlassPopupAlign', default: "'bottom' / 'center'", description: 'Where the surface opens.' },
           { name: 'tempo', type: "'default' | 'quick'", default: 'page tempo', description: 'Animation speed.' },
           { name: 'open', type: 'boolean', description: 'Controlled open state; supports `bind:open`.' },
           { name: 'material / tint', type: "'clear' | 'tinted' / number", default: "'clear'", description: 'The glass look.' },
+        ],
+      },
+      h('GlassPopoverClose'),
+      {
+        type: 'props',
+        rows: [
+          { name: 'variant', type: "'quiet' | 'solid'", default: "'quiet'", description: 'A soft translucent pill in the popover\'s tone, or the main action.' },
+          { name: 'onclick', type: '(event: MouseEvent) => void', description: 'Runs on press, then the popover closes.' },
         ],
       },
       h('Accessibility'),
