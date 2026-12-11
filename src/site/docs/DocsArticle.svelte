@@ -236,7 +236,7 @@
       </header>
 
       {#if page.hero}
-        <DemoPreview id={page.hero} title={page.title} tempo={page.tempo} />
+        <DemoPreview id={page.hero} title={page.title} />
       {/if}
 
       <div class="blocks">

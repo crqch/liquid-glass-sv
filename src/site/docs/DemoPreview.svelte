@@ -1,19 +1,14 @@
 <script lang="ts">
-  import { GlassSwitch } from '../../lib/index'
-  import { siteTheme } from '../theme.svelte'
   import CodeBlock from './CodeBlock.svelte'
   import { DEMOS } from './demos'
 
   let {
     id,
     title,
-    tempo = false,
     class: className = '',
   }: {
     id: string
     title?: string
-    /** Components with a `tempo` prop: offer Default / Quick in the header. */
-    tempo?: boolean
     class?: string
   } = $props()
 
@@ -64,18 +59,6 @@
       </button>
     </div>
     <span class="preview-file">{id}.svelte</span>
-    {#if tempo}
-      <div class="preview-tempo">
-        <GlassSwitch
-          size="sm"
-          color="#ff9500"
-          label="Quick"
-          theme={siteTheme.theme}
-          checked={siteTheme.tempo === 'quick'}
-          onCheckedChange={(on) => siteTheme.setTempo(on ? 'quick' : 'default')}
-        />
-      </div>
-    {/if}
   </div>
 
   <!-- The preview stays mounted so the glass keeps its state when you peek at the code. -->
@@ -167,19 +150,9 @@
     color: var(--muted-foreground);
   }
 
-  .preview-tempo {
-    flex-shrink: 0;
-    padding-right: 0.25rem;
-  }
-
   @media (max-width: 520px) {
     .preview-file {
       display: none;
-    }
-
-    .preview-tempo {
-      margin-left: auto;
-      padding-right: 0;
     }
   }
 

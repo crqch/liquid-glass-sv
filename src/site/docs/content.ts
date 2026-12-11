@@ -36,8 +36,6 @@ export type DocPage = {
   signature?: string
   /** Shown first on the page and used as the card preview. */
   hero?: string
-  /** Components with a `tempo` prop: the hero preview offers Default / Quick. */
-  tempo?: boolean
   blocks: Block[]
 }
 
@@ -246,7 +244,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Press',
     signature: 'Swells under the pointer, bends the page behind it.',
     hero: 'button-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -882,7 +879,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Stretch',
     signature: 'A list that swells out of its button as one body.',
     hero: 'select-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -959,7 +955,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Share',
     signature: 'Related actions in one body of glass.',
     hero: 'button-group-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -1032,7 +1027,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Open',
     signature: 'A menu that swells out of its trigger.',
     hero: 'dropdown-menu-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -1102,7 +1096,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Unfold',
     signature: 'The button itself unfolds into the surface.',
     hero: 'popover-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -1185,7 +1178,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Grow',
     signature: 'The button\'s glass pours into the menu.',
     hero: 'menu-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -1254,7 +1246,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Find',
     signature: 'One field, several layers, grown down into results.',
     hero: 'search-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -1490,7 +1481,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Expand',
     signature: 'Pills that open into cards, while the others make room.',
     hero: 'accordion-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
