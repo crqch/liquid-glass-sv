@@ -38,7 +38,10 @@
   function openComponents() {
     const pill = slideHost?.querySelector('[role="slider"]')
     if (pill) {
-      const work = new Promise<void>((resolve) => window.setTimeout(resolve, SWEEP.gather))
+      // The slide's pending state lasts as long as the page takes to lean in; the sweep itself
+      // waits no longer than that (a work promise longer than its `gather` only delays the turn).
+      const gather = LANDING_TURN.tune.gather ?? SWEEP.gather
+      const work = new Promise<void>((resolve) => window.setTimeout(resolve, gather))
       const started = sweepPage({
         ...sweepFrom(pill, LANDING_TURN.from),
         under: null,

@@ -373,7 +373,7 @@ as documented, and change the look only through props and CSS classes.`,
         ],
       },
       p(
-        'Give `sweep` to the one action that changes the whole screen. The page leans in towards where the wave will come from while the action runs; on success a band of colour crosses the screen, with whatever `sweep.change` did behind it.',
+        'Give `sweep` to the one action that changes the whole screen. The page leans in towards where the wave will come from while the action runs; on success a band of colour crosses the screen, with whatever `sweep.change` did behind it. The button goes in with the page as it leans, instead of floating over it: `tune: { sink: 0 }` keeps it where it is.',
       ),
       h('API reference'),
       {
