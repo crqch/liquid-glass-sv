@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { GlassTabs } from '../../../lib/index'
+  import { GlassCounter, GlassTabs } from '../../../lib/index'
 
   const distance: Record<string, number> = { day: 8.4, week: 52.1, month: 214, year: 2480 }
   let range = $state('week')
@@ -15,7 +15,7 @@
 <div class="demo">
   <div class="figure">
     <p class="value">
-      {distance[range]}
+      <GlassCounter value={distance[range]} locales="en-US" />
       <span class="unit">km</span>
     </p>
     <p class="caption">Distance this {range}</p>

@@ -195,6 +195,7 @@ export {
   type GlassCarouselProps,
   type GlassCarouselSlide,
 } from './glass/GlassCarousel.svelte'
+export { default as GlassCounter, REEL, type GlassCounterProps } from './glass/GlassCounter.svelte'
 export {
   DATE_REEL,
   createDateReelController,

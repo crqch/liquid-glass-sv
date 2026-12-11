@@ -51,7 +51,7 @@ import '@crqch/liquid-glass-svelte/glass.css'
 - **Sweep & Gather:** `sweepPage`, `sweepFrom`, `pullPage`, `leanPage`, `warmLean`, `SWEEP`, `GATHER`
 - **Primitives:** `GlassCard`, `GlassButton`, `GlassBadge`, `GlassActionButton`, `GlassButtonGroup` (`GlassButtonGroupItem`, `GlassButtonGroupSeparator`, `GlassButtonGroupText`), `GlassSlideToConfirm`
 - **Lens & Tabs:** `GlassLens`, `GlassTabs`
-- **Popups:** `createGlassPopup`, `GlassPopupAnchor`, `GlassPopupSurface`, `GlassPopupText`, `GlassPopover`, `GlassSelect`, `GlassMenu`, `GlassDropdownMenu`
+- **Popups:** `createGlassPopup`, `GlassPopupAnchor`, `GlassPopupSurface`, `GlassPopupText`, `GlassPopover`, `GlassPopoverClose`, `GlassSelect`, `GlassMenu`, `GlassDropdownMenu`
 - **Overlays & Inputs:** `GlassDialog`, `GlassToaster`, `glassToast`, `GlassInput`, `GlassSearch`
-- **Rich Widgets:** `GlassAccordion`, `GlassCarousel`, `GlassDateReel`
+- **Rich Widgets:** `GlassCounter`, `GlassAccordion`, `GlassCarousel`, `GlassDateReel`
 - **Controls:** `GlassCheckbox` (`Checkbox`), `GlassSwitch` (`Switch`), `GlassRangeSlider` (`RangeSlider`)
