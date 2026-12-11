@@ -10,20 +10,20 @@
 ## Installation
 
 ```bash
-bun add liquid-glass-svelte
+bun add @crqch/liquid-glass-svelte
 ```
 
 Import the kit stylesheet once in your root layout or entry file:
 
 ```ts
-import 'liquid-glass-svelte/glass.css'
+import '@crqch/liquid-glass-svelte/glass.css'
 ```
 
 ## Quick Example
 
 ```svelte
 <script lang="ts">
-  import { GlassButton, GlassTabs } from 'liquid-glass-svelte'
+  import { GlassButton, GlassTabs } from '@crqch/liquid-glass-svelte'
   let view = $state('week')
 </script>
 

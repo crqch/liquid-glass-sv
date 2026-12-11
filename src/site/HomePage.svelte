@@ -69,9 +69,9 @@
   let copiedCode = $state(false)
 
   const installCmds: Record<Pm, string> = {
-    bun: 'bun add liquid-glass-svelte',
-    npm: 'npm install liquid-glass-svelte',
-    pnpm: 'pnpm add liquid-glass-svelte',
+    bun: 'bun add @crqch/liquid-glass-svelte',
+    npm: 'npm install @crqch/liquid-glass-svelte',
+    pnpm: 'pnpm add @crqch/liquid-glass-svelte',
   }
 
   function copyText(text: string, which: 'install' | 'code') {
@@ -86,7 +86,7 @@
   }
 
   const USAGE_CODE = `<script lang="ts">
-  import { GlassButton, GlassTabs } from 'liquid-glass-svelte'
+  import { GlassButton, GlassTabs } from '@crqch/liquid-glass-svelte'
   let view = $state('week')
 <\/script>
 
@@ -264,7 +264,7 @@
             </div>
 
             <p class="install-note">
-              Import <code class="inline-code">liquid-glass-svelte/glass.css</code> in your root layout so CSS fallbacks and tokens work everywhere.
+              Import <code class="inline-code">@crqch/liquid-glass-svelte/glass.css</code> in your root layout so CSS fallbacks and tokens work everywhere.
             </p>
           </div>
 

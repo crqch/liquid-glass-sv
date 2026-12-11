@@ -1,9 +1,12 @@
 {
-  "name": "liquid-glass-svelte",
+  "name": "@crqch/liquid-glass-svelte",
   "version": "0.1.0",
   "description": "Liquid glass controls for Svelte: refracting WebGL2 lenses with spring physics. A port of bilalgursen/liquid-glass.",
   "type": "module",
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/crqch/liquid-glass-sv.git"
@@ -26,7 +29,11 @@
     "build": "vite build",
     "preview": "vite preview",
     "check": "svelte-check --tsconfig ./tsconfig.json",
-    "package": "svelte-package"
+    "package": "svelte-package",
+    "prepublishOnly": "rm -rf dist && bun run check && bun run package"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
   },
   "devDependencies": {
     "@sveltejs/package": "^2.3.13",
