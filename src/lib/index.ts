@@ -196,7 +196,16 @@ export {
 } from './glass/GlassCarousel.svelte'
 export {
   DATE_REEL,
+  createDateReelController,
   default as GlassDateReel,
+  type GlassDateMatcher,
+  type GlassDateMatchers,
+  type GlassDateReelChangeDetails,
+  type GlassDateReelChangeOptions,
+  type GlassDateReelController,
+  type GlassDateReelControllerTarget,
+  type GlassDateReelHourCycle,
+  type GlassDateReelMode,
   type GlassDateReelProps,
-  type GlassDateReelSize,
+  type GlassDateReelValueChangeReason,
 } from './glass/GlassDateReel.svelte'
