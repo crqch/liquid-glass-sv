@@ -284,7 +284,7 @@
           <div class="row-wrap">
             <GlassButton size="sm">Small</GlassButton>
             <GlassButton size="md">Medium</GlassButton>
-            <GlassButton size="lg" material="tinted" color="#3291ff">Tinted</GlassButton>
+            <GlassButton size="lg" material="tinted" style="background:#3291ff;color:#fff">Tinted</GlassButton>
           </div>
           <div class="row-wrap">
             <GlassButton onclick={() => (btnSwapIdx = (btnSwapIdx + 1) % btnSwapLabels.length)}>
@@ -312,7 +312,7 @@
             </GlassActionButton>
             <GlassActionButton
               material="tinted"
-              color="#10b981"
+              style="background:#10b981;color:#fff"
               sweep={{ from: 'center', colors: ['#34d399', '#06b6d4', '#38bdf8'] }}
               onAction={() => new Promise((r) => setTimeout(r, 700))}
             >
@@ -364,10 +364,10 @@
         </header>
         <div class="stage">
           <div class="row-wrap">
-            <GlassBadge>v0.1.0</GlassBadge>
-            <GlassBadge material="tinted" color="#3291ff">WebGL2</GlassBadge>
-            <GlassBadge material="tinted" color="#10b981">Ready</GlassBadge>
-            <GlassBadge size="lg">Svelte 5 Runes</GlassBadge>
+            <GlassBadge tint={0.5}>v0.1.0</GlassBadge>
+            <GlassBadge style="background:#3291ff;color:#fff">WebGL2</GlassBadge>
+            <GlassBadge style="background:#10b981;color:#fff">Ready</GlassBadge>
+            <GlassBadge style="background:#8b5cf6;color:#fff;width:6.5rem">Svelte 5</GlassBadge>
           </div>
         </div>
       </article>
@@ -457,7 +457,7 @@
         </header>
         <div class="stage">
           <div bind:this={sweepBtnHost}>
-            <GlassButton size="lg" material="tinted" color="#8b5cf6" onclick={triggerStandaloneSweep}>
+            <GlassButton size="lg" material="tinted" style="background:#8b5cf6;color:#fff" onclick={triggerStandaloneSweep}>
               Sweep page
             </GlassButton>
           </div>
@@ -473,7 +473,7 @@
         <div class="stage stage-relative">
           <div class="row-wrap">
             <GlassButton onclick={() => (dialogOpen = true)}>Open Dialog</GlassButton>
-            <GlassButton material="tinted" color="#ef4444" onclick={() => (alertOpen = true)}>
+            <GlassButton material="tinted" style="background:#ef4444;color:#fff" onclick={() => (alertOpen = true)}>
               Alert
             </GlassButton>
             <GlassButton size="sm" onclick={() => (inlineOpen = !inlineOpen)}>
@@ -488,7 +488,7 @@
           >
             {#snippet footer({ close })}
               <GlassButton onclick={close}>Cancel</GlassButton>
-              <GlassButton material="tinted" color="#3291ff" onclick={close}>Confirm</GlassButton>
+              <GlassButton material="tinted" style="background:#3291ff;color:#fff" onclick={close}>Confirm</GlassButton>
             {/snippet}
           </GlassDialog>
 
@@ -500,7 +500,7 @@
             description="Backdrop clicks do not dismiss an alertdialog."
           >
             {#snippet footer({ close })}
-              <GlassButton material="tinted" color="#ef4444" onclick={close}>Discard</GlassButton>
+              <GlassButton material="tinted" style="background:#ef4444;color:#fff" onclick={close}>Discard</GlassButton>
               <GlassButton onclick={close}>Keep editing</GlassButton>
             {/snippet}
           </GlassDialog>
@@ -538,7 +538,7 @@
             <GlassButton
               size="sm"
               material="tinted"
-              color="#10b981"
+              style="background:#10b981;color:#fff"
               onclick={() => glassToast.success('Saved changes', { description: 'Tokens synced.' })}
             >
               Success
@@ -546,7 +546,7 @@
             <GlassButton
               size="sm"
               material="tinted"
-              color="#ef4444"
+              style="background:#ef4444;color:#fff"
               onclick={() => glassToast.error('Upload failed', { description: 'Check connection.' })}
             >
               Error
@@ -791,7 +791,7 @@
                 <p class="card-title">Tuned Lens</p>
                 <p class="card-text">Adjust the sliders to inspect real-time WebGL2 refraction and dispersion.</p>
                 <div style="margin-top: 0.75rem;">
-                  <GlassButton size="sm" material="tinted" color="#3291ff">Sample Action</GlassButton>
+                  <GlassButton size="sm" material="tinted" style="background:#3291ff;color:#fff">Sample Action</GlassButton>
                 </div>
               </div>
             </GlassCard>
