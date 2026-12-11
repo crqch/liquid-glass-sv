@@ -32,7 +32,7 @@
       <p class="footer-sub">Svelte components drawn in WebGL2.</p>
       <span class="ver-pill">
         <span aria-hidden="true" class="ver-dot"></span>
-        <span class="ver-mono">v0.1.0</span>
+        <span class="ver-mono">v0.2.0-alpha.0</span>
         <span aria-hidden="true" class="ver-sep">·</span>
         <span>Svelte 5</span>
       </span>

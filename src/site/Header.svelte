@@ -78,7 +78,7 @@
             <path {d} fill-rule="evenodd" clip-rule="evenodd" />
           {/each}
         </svg>
-        <span aria-hidden="true" class="wordmark-ver">v0.1.0 Beta</span>
+        <span aria-hidden="true" class="wordmark-ver">v0.2.0 alpha</span>
       </span>
     </button>
 

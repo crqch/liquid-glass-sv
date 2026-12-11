@@ -45,7 +45,7 @@ export const GROUPS: { id: DocGroup; title: string }[] = [
   { id: 'components', title: 'Components' },
 ]
 
-export const VERSION = '0.1.0'
+export const VERSION = '0.2.0-alpha.0'
 
 const h = (text: string): Block => ({ type: 'h', text })
 const p = (text: string): Block => ({ type: 'p', text })
