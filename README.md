@@ -52,6 +52,6 @@ import '@crqch/liquid-glass-svelte/glass.css'
 - **Primitives:** `GlassCard`, `GlassButton`, `GlassBadge`, `GlassActionButton`, `GlassButtonGroup` (`GlassButtonGroupItem`, `GlassButtonGroupSeparator`, `GlassButtonGroupText`), `GlassSlideToConfirm`
 - **Lens & Tabs:** `GlassLens`, `GlassTabs`
 - **Popups:** `createGlassPopup`, `GlassPopupAnchor`, `GlassPopupSurface`, `GlassPopupText`, `GlassPopover`, `GlassPopoverClose`, `GlassSelect`, `GlassMenu`, `GlassDropdownMenu`
-- **Overlays & Inputs:** `GlassDialog`, `GlassToaster`, `glassToast`, `GlassInput`, `GlassSearch`
+- **Overlays & Inputs:** `GlassDialog`, `GlassDialogClose`, `GlassToaster`, `glassToast`, `GlassInput`, `GlassSearch`
 - **Rich Widgets:** `GlassCounter`, `GlassAccordion`, `GlassCarousel`, `GlassDateReel`
 - **Controls:** `GlassCheckbox` (`Checkbox`), `GlassSwitch` (`Switch`), `GlassRangeSlider` (`RangeSlider`)

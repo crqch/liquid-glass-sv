@@ -7,6 +7,7 @@
 
 import { tick, untrack, type Snippet } from 'svelte'
 import GlassLayer, { type GlassMaterial, type GlassOptics } from './GlassLayer.svelte'
+import { setGlassDialog } from './glass-dialog-context'
 
 export type GlassDialogRole = 'dialog' | 'alertdialog'
 
@@ -145,6 +146,8 @@ function openDialog() {
 function closeDialog() {
   setOpen(false)
 }
+
+setGlassDialog({ close: closeDialog })
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -613,7 +616,7 @@ const paneStyle = $derived(
 }
 
 /* Styled dialog action buttons placed inside footer */
-.lg-dialog__footer :global(button) {
+.lg-dialog__footer :global(button:not(.lg-dialog-close)) {
   display: inline-flex;
   height: 48px;
   cursor: pointer;
@@ -633,56 +636,56 @@ const paneStyle = $derived(
   transition: background-color 0.15s, scale 0.15s, filter 0.15s;
 }
 
-.lg-dialog__footer :global(button:hover:not(:disabled)) {
+.lg-dialog__footer :global(button:not(.lg-dialog-close):hover:not(:disabled)) {
   background-color: rgb(128 128 128 / 0.2);
 }
 
-.lg-dialog__footer :global(button:focus-visible) {
+.lg-dialog__footer :global(button:not(.lg-dialog-close):focus-visible) {
   outline: 2px solid #3291ff;
   outline-offset: 2px;
 }
 
-.lg-dialog__footer :global(button:active:not(:disabled)) {
+.lg-dialog__footer :global(button:not(.lg-dialog-close):active:not(:disabled)) {
   scale: 0.97;
 }
 
-.lg-dialog__footer :global(button:disabled) {
+.lg-dialog__footer :global(button:not(.lg-dialog-close):disabled) {
   cursor: not-allowed;
   opacity: 0.4;
 }
 
-.lg-dialog__footer :global(button[data-variant='solid']) {
+.lg-dialog__footer :global(button:not(.lg-dialog-close)[data-variant='solid']) {
   background-color: #0088ff;
   color: #ffffff;
 }
 
-.lg-dialog__footer :global(button[data-variant='solid']:hover:not(:disabled)) {
+.lg-dialog__footer :global(button:not(.lg-dialog-close)[data-variant='solid']:hover:not(:disabled)) {
   background-color: #007ae6;
 }
 
-.lg-dialog:global([data-glass-tone='dark']) .lg-dialog__footer :global(button[data-variant='solid']) {
+.lg-dialog:global([data-glass-tone='dark']) .lg-dialog__footer :global(button:not(.lg-dialog-close)[data-variant='solid']) {
   background-color: #0091ff;
 }
 
-.lg-dialog:global([data-glass-tone='dark']) .lg-dialog__footer :global(button[data-variant='solid']:hover:not(:disabled)) {
+.lg-dialog:global([data-glass-tone='dark']) .lg-dialog__footer :global(button:not(.lg-dialog-close)[data-variant='solid']:hover:not(:disabled)) {
   background-color: #1a9cff;
 }
 
-.lg-dialog__footer :global(button[data-variant='destructive']) {
+.lg-dialog__footer :global(button:not(.lg-dialog-close)[data-variant='destructive']) {
   background-color: rgb(23 23 23 / 0.1);
   color: #ff383c;
 }
 
-.lg-dialog__footer :global(button[data-variant='destructive']:hover:not(:disabled)) {
+.lg-dialog__footer :global(button:not(.lg-dialog-close)[data-variant='destructive']:hover:not(:disabled)) {
   background-color: rgb(23 23 23 / 0.15);
 }
 
-.lg-dialog:global([data-glass-tone='dark']) .lg-dialog__footer :global(button[data-variant='destructive']) {
+.lg-dialog:global([data-glass-tone='dark']) .lg-dialog__footer :global(button:not(.lg-dialog-close)[data-variant='destructive']) {
   background-color: rgb(255 255 255 / 0.1);
   color: #ff4245;
 }
 
-.lg-dialog:global([data-glass-tone='dark']) .lg-dialog__footer :global(button[data-variant='destructive']:hover:not(:disabled)) {
+.lg-dialog:global([data-glass-tone='dark']) .lg-dialog__footer :global(button:not(.lg-dialog-close)[data-variant='destructive']:hover:not(:disabled)) {
   background-color: rgb(255 255 255 / 0.15);
 }
 
@@ -690,14 +693,14 @@ const paneStyle = $derived(
   .lg-dialog-backdrop,
   .lg-dialog-modal::backdrop,
   .lg-dialog,
-  .lg-dialog__footer :global(button) {
+  .lg-dialog__footer :global(button:not(.lg-dialog-close)) {
     transition-duration: 0.01ms !important;
   }
 
   .lg-dialog,
   .lg-dialog[data-starting-style],
   .lg-dialog[data-ending-style],
-  .lg-dialog__footer :global(button:active:not(:disabled)) {
+  .lg-dialog__footer :global(button:not(.lg-dialog-close):active:not(:disabled)) {
     scale: 1 !important;
   }
 }

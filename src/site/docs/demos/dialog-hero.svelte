@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { GlassButton, GlassDialog } from '../../../lib/index'
+  import { GlassButton, GlassDialog, GlassDialogClose } from '../../../lib/index'
   import Icon from '../Icon.svelte'
 
   let open = $state(false)
@@ -30,8 +30,8 @@
       >
         <input name="name" aria-label="Board name" value={name} required autocomplete="off" />
         <div class="actions">
-          <GlassButton size="sm" onclick={close}>Cancel</GlassButton>
-          <GlassButton type="submit" size="sm" material="tinted" style="background: #3291ff; color: #fff">Save</GlassButton>
+          <GlassDialogClose>Cancel</GlassDialogClose>
+          <GlassDialogClose type="submit" variant="solid">Save</GlassDialogClose>
         </div>
       </form>
     {/snippet}

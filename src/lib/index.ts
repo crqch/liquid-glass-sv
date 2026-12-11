@@ -147,6 +147,7 @@ export {
   type GlassDialogProps,
   type GlassDialogRole,
 } from './glass/GlassDialog.svelte'
+export { default as GlassDialogClose, type GlassDialogCloseProps } from './glass/GlassDialogClose.svelte'
 export { default as GlassToaster, type GlassToasterProps } from './glass/GlassToaster.svelte'
 export {
   glassToast,

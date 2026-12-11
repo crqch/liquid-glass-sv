@@ -1428,16 +1428,14 @@ as documented, and change the look only through props and CSS classes.`,
         type: 'code',
         title: 'rename.svelte',
         code: `<script lang="ts">
-  import { GlassButton, GlassDialog } from '@crqch/liquid-glass-svelte'
+  import { GlassDialog, GlassDialogClose } from '@crqch/liquid-glass-svelte'
   let open = $state(false)
 </script>
 
 <GlassDialog bind:open title="Rename board" description="Everyone on the team sees the new name.">
-  {#snippet footer({ close })}
-    <GlassButton onclick={close}>Cancel</GlassButton>
-    <GlassButton material="tinted" style="background: #3291ff; color: #fff" onclick={close}>
-      Save
-    </GlassButton>
+  {#snippet footer()}
+    <GlassDialogClose>Cancel</GlassDialogClose>
+    <GlassDialogClose type="submit" variant="solid">Save</GlassDialogClose>
   {/snippet}
 </GlassDialog>`,
       },
@@ -1456,6 +1454,15 @@ as documented, and change the look only through props and CSS classes.`,
           { name: 'closeOnBackdrop / closeOnEscape', type: 'boolean', default: 'true', description: 'Dismiss on a backdrop press or Escape.' },
           { name: 'stackFooter', type: 'boolean', default: 'false', description: 'Stack the footer buttons vertically.' },
           { name: 'material / tint / blur / dim', type: "'clear' | 'tinted' · number", default: "'clear' · 0.6 · 10.25 · 0.3", description: 'The glass and the page behind it.' },
+        ],
+      },
+      h('GlassDialogClose'),
+      {
+        type: 'props',
+        rows: [
+          { name: 'variant', type: "'quiet' | 'solid' | 'destructive'", default: "'quiet'", description: 'A soft answer, Apple\'s blue main action, or red words on the soft button.' },
+          { name: 'onclick', type: '(event: MouseEvent) => void', description: 'Runs on press. A non-submit button then closes the dialog.' },
+          { name: 'type', type: "'button' | 'submit' | 'reset'", default: "'button'", description: 'A submit button closes through its form, so an invalid form keeps the dialog open.' },
         ],
       },
       h('Accessibility'),
