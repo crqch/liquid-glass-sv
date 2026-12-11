@@ -808,7 +808,9 @@ async function handleCancelClick(item: GlassToastItem) {
 <style>
 .lg-toaster {
   position: fixed;
-  z-index: 60;
+  /* Over the page's gather/ripple (2147482999) and turn (2147483000): the stack is not part of
+     the page, and a ripple must not draw over toasts that are already standing there. */
+  z-index: 2147483001;
   margin: 0;
   width: min(22.5rem, calc(100vw - 2rem));
   height: var(--toast-front-height, 0px);

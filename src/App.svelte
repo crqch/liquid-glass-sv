@@ -73,7 +73,7 @@
 
 <Footer components={COMPONENTS} onNavigate={navigate} />
 
-<GlassToaster />
+<GlassToaster title="Notifications" />
 
 <style>
   .not-found {
