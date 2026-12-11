@@ -7,6 +7,10 @@ A full Svelte 5 port of [bilalgursen/liquid-glass](https://github.com/bilalgurse
 - **Repository:** https://github.com/crqch/liquid-glass-sv
 - **License:** MIT
 
+<p align="center">
+  <img src="./docs/demo.gif" alt="Liquid Glass Svelte Demo" />
+</p>
+
 ## Installation
 
 ```bash
