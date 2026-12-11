@@ -8,14 +8,13 @@
     sweepPage,
   } from '../lib/index'
   import { LANDING_TURN } from './landing-turn'
-  import type { SiteView } from './Header.svelte'
 
   let {
     components,
     onNavigate,
   }: {
     components: readonly { slug: string; name: string }[]
-    onNavigate: (view: SiteView, targetId?: string) => void
+    onNavigate: (to: string) => void
   } = $props()
 
   let slideHost = $state<HTMLDivElement | null>(null)
@@ -48,7 +47,7 @@
         work,
         change: () => {
           flushSync(() => {
-            onNavigate('components')
+            onNavigate('/docs')
           })
         },
       })
@@ -56,7 +55,7 @@
     }
     return new Promise<void>((resolve) => {
       window.setTimeout(() => {
-        onNavigate('components')
+        onNavigate('/docs')
         resolve()
       }, 520)
     })
@@ -98,7 +97,7 @@
     { value: 'month', label: 'Month' },
   ]}
 />
-<GlassButton material="tinted" color="#0ea5e9">
+<GlassButton material="tinted" style="background: #0ea5e9; color: #fff">
   Save
 </GlassButton>`
 
@@ -179,7 +178,7 @@
             <button
               type="button"
               class="comp-link"
-              onclick={() => onNavigate('components', `comp-${comp.slug}`)}
+              onclick={() => onNavigate(`/docs/${comp.slug}`)}
             >
               {comp.name}
             </button>
@@ -189,7 +188,7 @@
           <button
             type="button"
             class="comp-link comp-link-all"
-            onclick={() => onNavigate('components')}
+            onclick={() => onNavigate('/docs')}
           >
             All components
             <span aria-hidden="true" class="comp-arrow">→</span>

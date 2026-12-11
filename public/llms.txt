@@ -4,8 +4,21 @@
 > Ported from bilalgursen/liquid-glass to Svelte 5 by Michał Kosior.
 
 - Website: https://glass.crqch.dev
+- Docs: https://glass.crqch.dev/docs
 - Repository: https://github.com/crqch/liquid-glass-sv
 - License: MIT
+
+## Documentation
+
+The site at `/docs` is a live index of every component: each tile is the component's own
+hero demo, and each opens a page with the usage snippet, the props table and the exact
+source of the demo. Start here:
+
+- `/docs` — Introduction and the components grid
+- `/docs/installation` — install the package and import the stylesheet
+- `/docs/layout` — the rules for a screen of glass
+- `/docs/ai` — this file, and how to prompt an agent
+- `/docs/button`, `/docs/tabs`, … — one page per component
 
 ## Installation
 
@@ -35,7 +48,7 @@ import '@crqch/liquid-glass-svelte/glass.css'
     { value: 'month', label: 'Month' },
   ]}
 />
-<GlassButton material="tinted" color="#0ea5e9">
+<GlassButton material="tinted" style="background: #0ea5e9; color: #fff">
   Save
 </GlassButton>
 ```

@@ -1,16 +1,15 @@
 <script lang="ts">
   import { siteTheme, turnTheme, warmTheme } from './theme.svelte'
+  import { COMPONENT_PAGES } from './docs/content'
 
   const REPO_URL = 'https://github.com/crqch/liquid-glass-sv'
 
-  export type SiteView = 'home' | 'components'
-
   let {
-    view,
+    pathname,
     onNavigate,
   }: {
-    view: SiteView
-    onNavigate: (view: SiteView, targetId?: string) => void
+    pathname: string
+    onNavigate: (to: string) => void
   } = $props()
 
   const LOGO_NAME = [
@@ -34,40 +33,40 @@
     'M109.132 139.489C111.321 139.056 113.568 138.308 115.852 138.775C126.611 140.981 125.816 158.509 123.588 166.468C122.116 171.721 119.608 176.597 116.378 180.978C109.282 190.619 99.7088 195.64 89.5894 201.354C87.178 209.724 91.4348 219.561 101.104 220.505C105.536 220.938 110.111 219.823 113.345 216.598C116.572 213.383 118.433 208.53 120.614 204.579C124.744 197.099 128.942 189.656 133.009 182.14C137.242 174.316 141.631 166.566 145.928 158.778C152.986 145.994 161.622 134.04 149.819 120.868C145.775 116.354 138.998 114 133.011 114.549C123.615 115.416 118.914 121.619 114.517 129.255C112.596 132.592 110.569 136.015 109.132 139.489Z',
   ]
 
-  type NavId = 'home' | 'components' | 'install'
+  type NavId = 'docs' | 'components' | 'ai'
   let dockEl = $state<HTMLDivElement | null>(null)
   let itemEls = $state<Record<NavId, HTMLButtonElement | null>>({
-    home: null,
+    docs: null,
     components: null,
-    install: null,
+    ai: null,
   })
   let hovered = $state<NavId | null>(null)
   let pointerIn = $state(false)
 
-  const activeNav = $derived<NavId>(hovered ?? (view === 'components' ? 'components' : 'home'))
+  const isComponentPage = $derived(COMPONENT_PAGES.some((page) => pathname === `/docs/${page.slug}`))
+  const activeNav = $derived<NavId | null>(
+    hovered ??
+      (pathname.startsWith('/docs') ? (pathname === '/docs/ai' ? 'ai' : isComponentPage ? 'components' : 'docs') : null),
+  )
   const hl = $derived.by(() => {
-    const el = itemEls[activeNav]
+    const el = activeNav ? itemEls[activeNav] : null
     if (!el) return { x: 0, w: 0, shown: false }
-    return { x: el.offsetLeft, w: el.offsetWidth, shown: pointerIn || view === 'components' || view === 'home' }
+    return { x: el.offsetLeft, w: el.offsetWidth, shown: pointerIn || pathname.startsWith('/docs') }
   })
 
   function handleNav(id: NavId) {
-    if (id === 'home') {
-      onNavigate('home')
-    } else if (id === 'components') {
-      onNavigate('components')
-    } else {
-      onNavigate('home', 'start')
-    }
+    if (id === 'docs') onNavigate('/docs')
+    else if (id === 'components') onNavigate('/docs#components')
+    else onNavigate('/docs/ai')
   }
 </script>
 
-<header class="site-header" data-solid={view === 'components' ? 'true' : 'false'}>
+<header class="site-header" data-solid={pathname.startsWith('/docs') ? 'true' : 'false'}>
   <div class="site-column header-inner">
     <button
       type="button"
       class="wordmark-btn press"
-      onclick={() => onNavigate('home')}
+      onclick={() => onNavigate('/')}
       aria-label="Liquid Glass UI Home"
     >
       <span class="wordmark-wrap">
@@ -102,22 +101,22 @@
           style:opacity={hl.shown ? 1 : 0}
         ></span>
         <button
-          bind:this={itemEls.home}
+          bind:this={itemEls.docs}
           type="button"
           class="dock-item"
-          aria-current={view === 'home' ? 'page' : undefined}
-          onpointerenter={() => (hovered = 'home')}
-          onfocus={() => (hovered = 'home')}
+          aria-current={activeNav === 'docs' ? 'page' : undefined}
+          onpointerenter={() => (hovered = 'docs')}
+          onfocus={() => (hovered = 'docs')}
           onblur={() => (hovered = null)}
-          onclick={() => handleNav('home')}
+          onclick={() => handleNav('docs')}
         >
-          Home
+          Docs
         </button>
         <button
           bind:this={itemEls.components}
           type="button"
           class="dock-item"
-          aria-current={view === 'components' ? 'page' : undefined}
+          aria-current={activeNav === 'components' ? 'page' : undefined}
           onpointerenter={() => (hovered = 'components')}
           onfocus={() => (hovered = 'components')}
           onblur={() => (hovered = null)}
@@ -126,15 +125,16 @@
           Components
         </button>
         <button
-          bind:this={itemEls.install}
+          bind:this={itemEls.ai}
           type="button"
-          class="dock-item"
-          onpointerenter={() => (hovered = 'install')}
-          onfocus={() => (hovered = 'install')}
+          class="dock-item dock-item-ai"
+          aria-current={activeNav === 'ai' ? 'page' : undefined}
+          onpointerenter={() => (hovered = 'ai')}
+          onfocus={() => (hovered = 'ai')}
           onblur={() => (hovered = null)}
-          onclick={() => handleNav('install')}
+          onclick={() => handleNav('ai')}
         >
-          Install
+          For AI
         </button>
       </div>
     </nav>
@@ -351,6 +351,12 @@
     }
     .dock-item {
       padding: 0.375rem 0.625rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dock-item-ai {
+      display: none;
     }
   }
 
