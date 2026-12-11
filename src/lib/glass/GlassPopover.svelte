@@ -8,6 +8,7 @@ import type { GlassMaterial } from './GlassLayer.svelte'
 import GlassPopupAnchor from './GlassPopupAnchor.svelte'
 import GlassPopupSurface from './GlassPopupSurface.svelte'
 import GlassPopupText from './GlassPopupText.svelte'
+import { setGlassPopover } from './glass-popover-context'
 import {
   createGlassPopup,
   type GlassPopupAlign,
@@ -45,6 +46,8 @@ export type GlassPopoverProps = {
   description?: string | Snippet
   /** Default trigger button label when `trigger` snippet is omitted. */
   triggerLabel?: string
+  /** Icon before the default trigger's label. Ignored with a custom `trigger`. */
+  triggerIcon?: Snippet
   /** Disable the default trigger button. */
   disabled?: boolean
   /** Accessible label when no `title` is provided. */
@@ -74,6 +77,7 @@ let {
   title,
   description,
   triggerLabel = 'Open',
+  triggerIcon,
   disabled = false,
   'aria-label': ariaLabel,
   trigger,
@@ -106,6 +110,8 @@ const popup = createGlassPopup({
   },
 })
 
+setGlassPopover({ close: popup.close })
+
 $effect(() => {
   const isOpen = open
   untrack(() => {
@@ -133,8 +139,9 @@ const triggerStyle = $derived(
 )
 
 const surfaceStyle = $derived(
-  `${tint !== undefined ? `--lg-popup-tint:${Math.min(1, Math.max(0, tint))};` : ''}${style ?? ''}` ||
-    undefined,
+  `--lg-popup-padding: 1rem; --lg-popup-radius: 1.625rem;${
+    tint !== undefined ? `--lg-popup-tint:${Math.min(1, Math.max(0, tint))};` : ''
+  }${style ?? ''}`,
 )
 </script>
 
@@ -168,6 +175,9 @@ const surfaceStyle = $derived(
   >
     <GlassPopupAnchor {popup} />
     <span class="lg-popover-trigger__label">
+      {#if triggerIcon}
+        <span class="lg-popover-trigger__icon">{@render triggerIcon()}</span>
+      {/if}
       {#if opening === 'morph'}
         <GlassPopupText text={triggerLabel} />
       {:else}
@@ -256,6 +266,16 @@ const surfaceStyle = $derived(
     display: inline-flex;
     align-items: center;
     gap: inherit;
+  }
+
+  .lg-popover-trigger__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  :global(.lg-popover-trigger__icon svg) {
+    width: 1rem;
+    height: 1rem;
   }
 
   :global(:is(.dark, [data-theme='dark'])) .lg-popover-trigger {

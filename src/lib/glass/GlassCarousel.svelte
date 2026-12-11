@@ -1,7 +1,7 @@
 <script module lang="ts">
 // GlassCarousel — a row (or column) of slides you browse by dragging, flicking, trackpad swipe,
-// arrow keys, or the liquid glass controls. The current slide sits in the middle; neighbours stay
-// in view at the sides, smaller and dimmer the further they are.
+// the mouse wheel, arrow keys, or the liquid glass controls. The current slide sits in the middle;
+// neighbours stay in view at the sides, smaller and dimmer the further they are.
 // Svelte port of bilalgursen/liquid-glass (MIT).
 
 import { drawDom } from './dom-snapshot'
@@ -378,6 +378,7 @@ function easeSpring(x: number, v: number, omega: number, dt: number): [number, n
 </script>
 
 <script lang="ts" generics="T = GlassCarouselSlide">
+import { untrack } from 'svelte'
 import type { Snippet } from 'svelte'
 import GlassButton from './GlassButton.svelte'
 import GlassLayer, { type GlassMaterial } from './GlassLayer.svelte'
@@ -650,6 +651,7 @@ $effect(() => {
   let startScroll = 0
   let didDrag = false
   let pullOffset = 0
+  let wheelAt = 0
   const samples: { t: number; pos: number }[] = []
 
   const getSlides = () => Array.from(content.children).filter((el): el is HTMLElement => el instanceof HTMLElement)
@@ -963,6 +965,24 @@ $effect(() => {
     }, 120)
   }
 
+  // A mouse wheel, or a two-finger scroll that is more up/down than sideways, steps the row.
+  // (A horizontal trackpad swipe is the browser's own scroll, and the listener above snaps it.)
+  const onWheel = (e: WheelEvent) => {
+    if (disabled || vertical || dragging || slideCount <= 1) return
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return
+    if (e.ctrlKey || Math.abs(e.deltaY) < (e.deltaMode === 0 ? 4 : 1)) return
+    const dir = e.deltaY > 0 ? 1 : -1
+    const next = loop ? (index + dir + slideCount) % slideCount : index + dir
+    // At the end of a plain row, let the wheel carry on into the page.
+    if (!loop && (next < 0 || next >= slideCount)) return
+    const now = performance.now()
+    // One slide per gesture; keep the page still while the row glides there.
+    e.preventDefault()
+    if (now < wheelAt) return
+    wheelAt = now + 260
+    setSlideIndex(next)
+  }
+
   const onKeyDown = (e: KeyboardEvent) => {
     if (disabled) return
     const targetEl = e.target as HTMLElement | null
@@ -987,6 +1007,7 @@ $effect(() => {
   }
 
   viewport.addEventListener('scroll', onScroll, { passive: true })
+  viewport.addEventListener('wheel', onWheel, { passive: false })
   viewport.addEventListener('pointerdown', onPointerDown)
   viewport.addEventListener('pointermove', onPointerMove)
   viewport.addEventListener('pointerup', finishDrag)
@@ -1012,8 +1033,10 @@ $effect(() => {
   })
   sized.observe(viewport)
 
-  // Initial placement on mount
-  const initialGoal = snapOffsetOf(index)
+  // Initial placement on mount. The index is read untracked: a click that changes it must not
+  // run this whole effect again, which would set the scroll straight to the new slide (a flash)
+  // instead of letting `navigateTo` glide there.
+  const initialGoal = untrack(() => snapOffsetOf(index))
   programmatic = true
   setScroll(initialGoal)
   requestAnimationFrame(() => {
@@ -1028,6 +1051,7 @@ $effect(() => {
     cancelAnimationFrame(rafId)
     window.clearTimeout(scrollSettleTimer)
     viewport.removeEventListener('scroll', onScroll)
+    viewport.removeEventListener('wheel', onWheel)
     viewport.removeEventListener('pointerdown', onPointerDown)
     viewport.removeEventListener('pointermove', onPointerMove)
     viewport.removeEventListener('pointerup', finishDrag)

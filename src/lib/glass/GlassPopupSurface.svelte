@@ -96,8 +96,8 @@ $effect(() => {
   .lg-popup-surface {
     position: fixed;
     z-index: 50;
-    border-radius: 1.5rem;
-    padding: 0.375rem;
+    border-radius: var(--lg-popup-radius, 1.5rem);
+    padding: var(--lg-popup-padding, 0.375rem);
     outline: none;
   }
 

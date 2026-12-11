@@ -1,11 +1,12 @@
 {
   "name": "@crqch/liquid-glass-svelte",
-  "version": "0.1.0",
+  "version": "0.2.0-alpha.0",
   "description": "Liquid glass controls for Svelte: refracting WebGL2 lenses with spring physics. A port of bilalgursen/liquid-glass.",
   "type": "module",
   "license": "MIT",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "tag": "latest"
   },
   "repository": {
     "type": "git",

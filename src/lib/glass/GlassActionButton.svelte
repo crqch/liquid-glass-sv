@@ -46,7 +46,7 @@ export type GlassActionSweep = {
   from?: SweepFrom
   /** Four colours of your own (hex), from the back of the band's wake to its front; `null` is the kit's palette. Default: `SWEEP.colors`. */
   colors?: readonly string[] | null
-  /** Numbers of `SWEEP` for this button's turn alone (a palette of its own, say), as `sweepPage` takes them. `from` and `colors` win over it. */
+  /** Numbers of `SWEEP` for this button's turn alone (a palette of its own, say), as `sweepPage` takes them. `from` and `colors` win over it. `sink` is 1 here unless you set it: the button goes in with the page as it leans in. */
   tune?: Partial<typeof SWEEP>
 }
 
@@ -73,6 +73,7 @@ export type GlassActionButtonProps = {
    * Turn the page on a success: the page leans in towards the button while the action runs (a
    * second and a half at the least, `SWEEP.gather`), then a band of colour crosses the screen and
    * the success lands behind it, with whatever `change` did to the page. `true` is the band alone.
+   * The button goes in with the page as it leans (`tune: { sink: 0 }` keeps it still).
    * Where no sweep can play (reduced motion, no WebGL, no view transitions) the button behaves as
    * it does without it, and `change` is still called. One per app, not one per button.
    */
@@ -254,7 +255,10 @@ function run() {
   // ring, as a filled button is, it would be a hole of the page's colour in the band.
   const from = sweepFrom(hostEl, turn.from)
   if (material === 'clear') from.under = null
-  if (sweepPage({ ...from, colors: turn.colors, tune: turn.tune, work, change })) work.catch(fail)
+  // The button goes in with the page (`sink`): left at full size while the page leans in around
+  // it, it reads as a hole in the page. A caller's `tune` still wins, `sink: 0` included.
+  const tune = { sink: 1, ...turn.tune }
+  if (sweepPage({ ...from, colors: turn.colors, tune, work, change })) work.catch(fail)
   else work.then(change, fail)
 }
 </script>

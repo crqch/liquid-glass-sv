@@ -1,5 +1,4 @@
 import { flushSync } from 'svelte'
-import { glassTempo, setGlassTempo, type GlassTempo } from '../lib/index'
 
 export type ThemeMode = 'light' | 'dark'
 
@@ -113,7 +112,6 @@ export function turnTheme(next: ThemeMode, control: Element) {
 
 class SiteThemeStore {
   theme = $state<ThemeMode>(readInitialTheme())
-  tempo = $state<GlassTempo>(glassTempo())
 
   setTheme(next: ThemeMode) {
     this.theme = next
@@ -122,15 +120,6 @@ class SiteThemeStore {
 
   toggleTheme() {
     this.setTheme(this.theme === 'dark' ? 'light' : 'dark')
-  }
-
-  setTempo(next: GlassTempo) {
-    this.tempo = next
-    setGlassTempo(next)
-  }
-
-  toggleTempo() {
-    this.setTempo(this.tempo === 'default' ? 'quick' : 'default')
   }
 }
 

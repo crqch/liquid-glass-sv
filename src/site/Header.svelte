@@ -78,7 +78,7 @@
             <path {d} fill-rule="evenodd" clip-rule="evenodd" />
           {/each}
         </svg>
-        <span aria-hidden="true" class="wordmark-ver">v0.1.0 Beta</span>
+        <span aria-hidden="true" class="wordmark-ver">v0.2.0 alpha</span>
       </span>
     </button>
 
@@ -140,17 +140,6 @@
     </nav>
 
     <div class="header-actions">
-      <button
-        type="button"
-        class="tempo-btn press"
-        onclick={() => siteTheme.toggleTempo()}
-        aria-label="Toggle animation tempo"
-        title={siteTheme.tempo === 'quick' ? 'Quick tempo (250ms)' : 'Default tempo'}
-      >
-        <span class="tempo-dot" data-quick={siteTheme.tempo === 'quick'}></span>
-        <span class="tempo-label">{siteTheme.tempo === 'quick' ? 'Quick' : 'Default'}</span>
-      </button>
-
       <a
         href={REPO_URL}
         target="_blank"
@@ -313,46 +302,12 @@
     gap: 0.5rem;
   }
 
-  .tempo-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    height: 2rem;
-    padding: 0 0.75rem;
-    border-radius: 9999px;
-    border: 1px solid var(--border);
-    background: color-mix(in srgb, var(--surface) 75%, transparent);
-    font-size: var(--text-caption);
-    font-family: var(--font-mono);
-    color: var(--muted-foreground);
-    cursor: pointer;
-  }
-
-  .tempo-btn:hover {
-    color: var(--foreground);
-    border-color: var(--border-strong);
-  }
-
-  .tempo-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 9999px;
-    background: var(--muted-foreground);
-    transition: background-color 150ms var(--ease-out);
-  }
-
-  .tempo-dot[data-quick='true'] {
-    background: var(--brand);
-  }
-
   @media (max-width: 520px) {
-    .tempo-label {
-      display: none;
-    }
     .dock-item {
       padding: 0.375rem 0.625rem;
     }
   }
+
 
   @media (max-width: 600px) {
     .dock-item-ai {

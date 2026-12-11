@@ -63,12 +63,13 @@ import '@crqch/liquid-glass-svelte/glass.css'
 - `GlassButtonGroup` (`GlassButtonGroupItem`, `GlassButtonGroupSeparator`, `GlassButtonGroupText`) — shared glass ARIA toolbar with roving tabindex and `reveal` icon labels.
 - `GlassSlideToConfirm` — spring-coupled drag-to-confirm slider with membrane fill bridge, flick detection, and `mirror` rim reflection.
 - `GlassLens` & `GlassTabs` — travelling magnifying glass lens and ARIA tablist.
-- `GlassDialog` — modal, alertdialog, and inline glass dialogs with focus trapping.
+- `GlassDialog`, `GlassDialogClose` — modal, alertdialog, and inline glass dialogs with focus trapping.
 - `GlassToaster` & `glassToast` — imperative WebGL2 refracting notifications with swipe-to-dismiss.
 - `GlassPopupAnchor`, `GlassPopupSurface`, `GlassPopupText`, `createGlassPopup` — unified-body popup engine (`stretch`, `morph`, `grow`).
-- `GlassPopover`, `GlassSelect`, `GlassMenu`, `GlassDropdownMenu` — accessible floating glass popups.
+- `GlassPopover`, `GlassPopoverClose`, `GlassSelect`, `GlassMenu`, `GlassDropdownMenu` — accessible floating glass popups.
 - `GlassInput` & `GlassSearch` — liquid glass text input and expanding live search bar.
 - `GlassAccordion` — collapsible glass sections (`basic` and `tiles` variants).
+- `GlassCounter` — number reel whose digits roll to their new value on a drum.
 - `GlassCarousel` — horizontal/vertical drag-and-snap glass carousel with progressive edge blur.
 - `GlassDateReel` — date and time picker of wheels that turn through one band: ISO string values, locale order and clock, typing, keyboard, `minuteStep`, `min`/`max`, `unavailable`, form submission and a controller.
 - `GlassCheckbox` (`Checkbox`), `GlassSwitch` (`Switch`), `GlassRangeSlider` (`RangeSlider`) — native WebGL2 glass form controls.

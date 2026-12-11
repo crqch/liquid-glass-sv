@@ -1,7 +1,9 @@
 # @crqch/liquid-glass-svelte
 
-Liquid glass controls for Svelte 5: refracting WebGL2 lenses with spring physics.
-A full Svelte 5 port of [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) by Michał Kosior.
+> [!WARNING]
+> **Experimental.** This library is in an experimental state. Its API, visuals and behaviour may change between releases.
+
+A Svelte 5 port of [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) by Michał Kosior: refracting WebGL2 lenses with spring physics.
 
 - **Website:** https://glass.crqch.dev
 - **Docs:** https://glass.crqch.dev/docs
@@ -21,7 +23,7 @@ bun add @crqch/liquid-glass-svelte
 Import the kit stylesheet once in your root layout or entry file:
 
 ```ts
-import '@crqch/liquid-glass-svelte/glass.css'
+import "@crqch/liquid-glass-svelte/glass.css";
 ```
 
 ## Quick Example
@@ -51,7 +53,7 @@ import '@crqch/liquid-glass-svelte/glass.css'
 - **Sweep & Gather:** `sweepPage`, `sweepFrom`, `pullPage`, `leanPage`, `warmLean`, `SWEEP`, `GATHER`
 - **Primitives:** `GlassCard`, `GlassButton`, `GlassBadge`, `GlassActionButton`, `GlassButtonGroup` (`GlassButtonGroupItem`, `GlassButtonGroupSeparator`, `GlassButtonGroupText`), `GlassSlideToConfirm`
 - **Lens & Tabs:** `GlassLens`, `GlassTabs`
-- **Popups:** `createGlassPopup`, `GlassPopupAnchor`, `GlassPopupSurface`, `GlassPopupText`, `GlassPopover`, `GlassSelect`, `GlassMenu`, `GlassDropdownMenu`
-- **Overlays & Inputs:** `GlassDialog`, `GlassToaster`, `glassToast`, `GlassInput`, `GlassSearch`
-- **Rich Widgets:** `GlassAccordion`, `GlassCarousel`, `GlassDateReel`
+- **Popups:** `createGlassPopup`, `GlassPopupAnchor`, `GlassPopupSurface`, `GlassPopupText`, `GlassPopover`, `GlassPopoverClose`, `GlassSelect`, `GlassMenu`, `GlassDropdownMenu`
+- **Overlays & Inputs:** `GlassDialog`, `GlassDialogClose`, `GlassToaster`, `glassToast`, `GlassInput`, `GlassSearch`
+- **Rich Widgets:** `GlassCounter`, `GlassAccordion`, `GlassCarousel`, `GlassDateReel`
 - **Controls:** `GlassCheckbox` (`Checkbox`), `GlassSwitch` (`Switch`), `GlassRangeSlider` (`RangeSlider`)

@@ -358,6 +358,11 @@ $effect(() => {
   const engine = disabled ? null : getGlassEngine()
   if (!canvas || !host || !ctx || !engine) return
 
+    // A glass inside a modal samples the modal's own surface only. The page under a dialog is
+    // behind its backdrop, not a control beside the one inside the pane.
+    const modal = host.closest('dialog.lg-dialog-modal')
+    const behindModal = (el: Element) => !!modal && !modal.contains(el)
+
     const clear = material === 'clear'
     let w = 0
     let h = 0
@@ -796,7 +801,7 @@ $effect(() => {
               const r = host.getBoundingClientRect()
               const box = { left: r.left + (r.width - w) / 2 - padX, top: r.top + (r.height - h) / 2 - padTop, width: w + 2 * padX + spare, height: h + padTop + padBottom }
               drawAround(around, (backdrop ? host.closest(backdrop) : null) ?? document.body, box, reach, {
-                skip: (el) => el === host || el.hasAttribute('data-glass-skip') || (!!except && el.matches(except)),
+                skip: (el) => el === host || el.hasAttribute('data-glass-skip') || (!!except && el.matches(except)) || behindModal(el),
                 onStale: dirty,
               })
             },
@@ -910,7 +915,7 @@ $effect(() => {
                       region: reach,
                       // (What is pinned to the viewport is pictured where the glass itself is, not in the room around it.)
                       pinnedIn: region,
-                      skip: (el) => el === host || el.hasAttribute('data-glass-skip') || !!view.near?.includes(el) || (!!except && el.matches(except)),
+                      skip: (el) => el === host || el.hasAttribute('data-glass-skip') || !!view.near?.includes(el) || (!!except && el.matches(except)) || behindModal(el),
                       onStale: () => {
                         page.stale = true
                         view.dirty = true

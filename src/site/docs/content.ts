@@ -13,6 +13,7 @@ export type Block =
   | { type: 'h'; text: string }
   | { type: 'list'; items: string[] }
   | { type: 'note'; text: string }
+  | { type: 'warning'; text: string }
   | { type: 'demo'; id: string; title?: string }
   | { type: 'code'; code: string; title?: string }
   | { type: 'install' }
@@ -35,8 +36,6 @@ export type DocPage = {
   signature?: string
   /** Shown first on the page and used as the card preview. */
   hero?: string
-  /** Components with a `tempo` prop: the hero preview offers Default / Quick. */
-  tempo?: boolean
   blocks: Block[]
 }
 
@@ -45,7 +44,7 @@ export const GROUPS: { id: DocGroup; title: string }[] = [
   { id: 'components', title: 'Components' },
 ]
 
-export const VERSION = '0.1.0'
+export const VERSION = '0.2.0-alpha.0'
 
 const h = (text: string): Block => ({ type: 'h', text })
 const p = (text: string): Block => ({ type: 'p', text })
@@ -87,6 +86,10 @@ const EVERY_PAGE: DocPage[] = [
     title: 'Installation',
     description: 'Add the package, import the stylesheet once, and use every glass control like any Svelte component.',
     blocks: [
+      {
+        type: 'warning',
+        text: 'This library is in an experimental state. Its API, visuals and behaviour may change between releases.',
+      },
       h('Requirements'),
       {
         type: 'list',
@@ -241,7 +244,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Press',
     signature: 'Swells under the pointer, bends the page behind it.',
     hero: 'button-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -373,7 +375,7 @@ as documented, and change the look only through props and CSS classes.`,
         ],
       },
       p(
-        'Give `sweep` to the one action that changes the whole screen. The page leans in towards where the wave will come from while the action runs; on success a band of colour crosses the screen, with whatever `sweep.change` did behind it.',
+        'Give `sweep` to the one action that changes the whole screen. The page leans in towards where the wave will come from while the action runs; on success a band of colour crosses the screen, with whatever `sweep.change` did behind it. The button goes in with the page as it leans, instead of floating over it: `tune: { sink: 0 }` keeps it where it is.',
       ),
       h('API reference'),
       {
@@ -877,7 +879,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Stretch',
     signature: 'A list that swells out of its button as one body.',
     hero: 'select-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -954,7 +955,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Share',
     signature: 'Related actions in one body of glass.',
     hero: 'button-group-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -1027,7 +1027,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Open',
     signature: 'A menu that swells out of its trigger.',
     hero: 'dropdown-menu-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -1097,7 +1096,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Unfold',
     signature: 'The button itself unfolds into the surface.',
     hero: 'popover-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -1120,18 +1118,22 @@ as documented, and change the look only through props and CSS classes.`,
         type: 'code',
         title: 'snooze.svelte',
         code: `<script lang="ts">
-  import { GlassPopover, GlassButton } from '@crqch/liquid-glass-svelte'
+  import { GlassPopover, GlassPopoverClose } from '@crqch/liquid-glass-svelte'
+  let picked = $state<string | null>(null)
 </script>
 
 <GlassPopover
-  triggerLabel="Snooze"
-  title="Snooze until"
-  description="The alarm waits for you."
+  triggerLabel={picked ?? 'Remind me'}
+  title="Remind me"
+  description="We will send one notification, then leave you alone."
   opening="morph"
 >
-  {#snippet children({ close })}
-    <GlassButton size="sm" onclick={close}>In an hour</GlassButton>
-  {/snippet}
+  <GlassPopoverClose onclick={() => (picked = 'In an hour')}>
+    In an hour
+  </GlassPopoverClose>
+  <GlassPopoverClose onclick={() => (picked = 'Tomorrow morning')}>
+    Tomorrow morning
+  </GlassPopoverClose>
 </GlassPopover>`,
       },
       h('API reference'),
@@ -1139,13 +1141,22 @@ as documented, and change the look only through props and CSS classes.`,
         type: 'props',
         rows: [
           { name: 'triggerLabel', type: 'string', description: 'The trigger\'s label when no custom trigger is given.' },
+          { name: 'triggerIcon', type: 'Snippet', description: 'An icon before the default trigger\'s label. Ignored with a custom `trigger`.' },
           { name: 'title / description', type: 'string | Snippet', description: 'The heading and the line under it.' },
-          { name: 'children', type: 'Snippet<[{ close }]>', description: 'The body; call `close()` to fold it back.' },
+          { name: 'children', type: 'Snippet<[{ close }]>', description: 'The body; `GlassPopoverClose` closes it, or call `close()` yourself.' },
           { name: 'opening', type: "GlassPopupOpening", default: "'morph'", description: '`morph`, `stretch` or `grow`.' },
           { name: 'side / align', type: 'GlassPopupSide / GlassPopupAlign', default: "'bottom' / 'center'", description: 'Where the surface opens.' },
           { name: 'tempo', type: "'default' | 'quick'", default: 'page tempo', description: 'Animation speed.' },
           { name: 'open', type: 'boolean', description: 'Controlled open state; supports `bind:open`.' },
           { name: 'material / tint', type: "'clear' | 'tinted' / number", default: "'clear'", description: 'The glass look.' },
+        ],
+      },
+      h('GlassPopoverClose'),
+      {
+        type: 'props',
+        rows: [
+          { name: 'variant', type: "'quiet' | 'solid'", default: "'quiet'", description: 'A soft translucent pill in the popover\'s tone, or the main action.' },
+          { name: 'onclick', type: '(event: MouseEvent) => void', description: 'Runs on press, then the popover closes.' },
         ],
       },
       h('Accessibility'),
@@ -1167,7 +1178,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Grow',
     signature: 'The button\'s glass pours into the menu.',
     hero: 'menu-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -1236,7 +1246,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Find',
     signature: 'One field, several layers, grown down into results.',
     hero: 'search-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',
@@ -1415,16 +1424,14 @@ as documented, and change the look only through props and CSS classes.`,
         type: 'code',
         title: 'rename.svelte',
         code: `<script lang="ts">
-  import { GlassButton, GlassDialog } from '@crqch/liquid-glass-svelte'
+  import { GlassDialog, GlassDialogClose } from '@crqch/liquid-glass-svelte'
   let open = $state(false)
 </script>
 
 <GlassDialog bind:open title="Rename board" description="Everyone on the team sees the new name.">
-  {#snippet footer({ close })}
-    <GlassButton onclick={close}>Cancel</GlassButton>
-    <GlassButton material="tinted" style="background: #3291ff; color: #fff" onclick={close}>
-      Save
-    </GlassButton>
+  {#snippet footer()}
+    <GlassDialogClose>Cancel</GlassDialogClose>
+    <GlassDialogClose type="submit" variant="solid">Save</GlassDialogClose>
   {/snippet}
 </GlassDialog>`,
       },
@@ -1443,6 +1450,15 @@ as documented, and change the look only through props and CSS classes.`,
           { name: 'closeOnBackdrop / closeOnEscape', type: 'boolean', default: 'true', description: 'Dismiss on a backdrop press or Escape.' },
           { name: 'stackFooter', type: 'boolean', default: 'false', description: 'Stack the footer buttons vertically.' },
           { name: 'material / tint / blur / dim', type: "'clear' | 'tinted' · number", default: "'clear' · 0.6 · 10.25 · 0.3", description: 'The glass and the page behind it.' },
+        ],
+      },
+      h('GlassDialogClose'),
+      {
+        type: 'props',
+        rows: [
+          { name: 'variant', type: "'quiet' | 'solid' | 'destructive'", default: "'quiet'", description: 'A soft answer, Apple\'s blue main action, or red words on the soft button.' },
+          { name: 'onclick', type: '(event: MouseEvent) => void', description: 'Runs on press. A non-submit button then closes the dialog.' },
+          { name: 'type', type: "'button' | 'submit' | 'reset'", default: "'button'", description: 'A submit button closes through its form, so an invalid form keeps the dialog open.' },
         ],
       },
       h('Accessibility'),
@@ -1465,7 +1481,6 @@ as documented, and change the look only through props and CSS classes.`,
     verb: 'Expand',
     signature: 'Pills that open into cards, while the others make room.',
     hero: 'accordion-hero',
-    tempo: true,
     blocks: [
       {
         type: 'when',

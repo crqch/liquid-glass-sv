@@ -63,7 +63,7 @@
     <a href="/docs/installation" class="whats-new press" onclick={(event) => handleLink(event, '/docs/installation')}>
       <span class="dot" aria-hidden="true"></span>
       <span>Installation</span>
-      <span class="ver">v0.1.0</span>
+      <span class="ver">v0.2.0 alpha</span>
       <span class="arrow" aria-hidden="true">→</span>
     </a>
   </div>

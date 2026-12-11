@@ -66,6 +66,9 @@
         case 'note':
           out.push(`> ${strip(block.text)}`, '')
           break
+        case 'warning':
+          out.push('> [!WARNING]', `> ${strip(block.text)}`, '')
+          break
         case 'code':
           out.push('```svelte', block.code, '```', '')
           break
@@ -135,6 +138,8 @@
     </ul>
   {:else if block.type === 'note'}
     <p class="doc-note"><Inline text={block.text} /></p>
+  {:else if block.type === 'warning'}
+    <p class="doc-warning"><Inline text={block.text} /></p>
   {:else if block.type === 'demo'}
     <figure class="doc-figure">
       {#if block.title}<figcaption>{block.title}</figcaption>{/if}
@@ -231,7 +236,7 @@
       </header>
 
       {#if page.hero}
-        <DemoPreview id={page.hero} title={page.title} tempo={page.tempo} />
+        <DemoPreview id={page.hero} title={page.title} />
       {/if}
 
       <div class="blocks">
@@ -492,6 +497,23 @@
     font-size: var(--text-ui);
     line-height: 1.65;
     color: var(--muted-foreground);
+  }
+
+  .doc-warning {
+    margin: 0;
+    border: 1px solid color-mix(in srgb, #f5a623 35%, transparent);
+    border-radius: 12px;
+    background: color-mix(in srgb, #f5a623 10%, transparent);
+    padding: 0.85rem 1rem;
+    font-size: var(--text-ui);
+    line-height: 1.65;
+    color: #7a4b00;
+  }
+
+  :global([data-theme='dark']) .doc-warning {
+    border-color: color-mix(in srgb, #f5a623 30%, transparent);
+    background: color-mix(in srgb, #f5a623 12%, transparent);
+    color: #ffd166;
   }
 
   .doc-figure {

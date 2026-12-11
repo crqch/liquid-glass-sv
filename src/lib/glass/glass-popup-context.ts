@@ -372,7 +372,9 @@ export function createGlassPopup(options: CreateGlassPopupOptions = {}) {
       reveal = goal ? 99 : 0
       out = goal
     } else if (goal) {
-      out = 1
+      // The list comes in behind the glass that grows around it: at full opacity from the first
+      // frames, its last rows sit over the page while the body is still a pill at the trigger.
+      out = smooth(0.55, 1, clamp(openSpring.x))
       if (openSpring.x > TUNE.itemsAt) reveal = Math.min(reveal + dt, 99)
     } else {
       out = Math.max(0, out - dt / LIST_OUT)
@@ -443,6 +445,13 @@ export function createGlassPopup(options: CreateGlassPopupOptions = {}) {
 
   const updatePosition = () => {
     if (typeof window === 'undefined' || !host || !content) return
+    // A surface as wide as its anchor takes that width before the first frame is measured: the
+    // glass reads the content's width to place it, and the intrinsic width would put the first
+    // frame of a select's list in the middle of where the list will be (and narrower than it).
+    if (matchWidth) {
+      const width = `${host.offsetWidth}px`
+      if (content.style.width !== width) content.style.width = width
+    }
     const a = host.getBoundingClientRect()
     const cW = content.offsetWidth || content.getBoundingClientRect().width
     const cH = content.offsetHeight || content.getBoundingClientRect().height

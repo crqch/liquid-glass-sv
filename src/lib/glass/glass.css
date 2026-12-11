@@ -27,6 +27,11 @@
   :where([data-glass-host]) {
     position: relative;
     isolation: isolate;
+    /* A host is a plain box, not a native control: the browser's button border (and its
+       appearance) would otherwise be read as the glass's own, and a tinted button would not
+       draw at all. An author border on the host still wins over this layer. */
+    appearance: none;
+    border: 0;
   }
 }
 /* Unlayered on purpose: once the glass draws, it must beat the host's own fill utilities. */
