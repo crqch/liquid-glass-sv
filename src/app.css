@@ -1,0 +1,236 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Cal Sans', 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --text-micro: 0.6875rem;
+  --text-caption: 0.75rem;
+  --text-ui: 0.8125rem;
+  --text-body-sm: 0.875rem;
+  --text-body: 0.9375rem;
+  --text-lead: 1.0625rem;
+  --text-title: 1.375rem;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-css: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+  --background: #fbfbfc;
+  --foreground: #0b0b0c;
+  --muted: #f3f3f5;
+  --muted-foreground: #66666e;
+  --faint: #6e6e75;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --stage: #ececee;
+  --code: #f6f6f7;
+  --surface: #ffffff;
+
+  --brand: #3291ff;
+  --ring: #2788f5;
+
+  --rail: rgba(10, 20, 40, 0.075);
+  --node: rgba(10, 20, 40, 0.2);
+
+  --kind-new: #007044;
+  --kind-improved: #1b5bcc;
+  --kind-fixed: #954f00;
+  --kind-removed: #b4234a;
+
+  --tok-keyword: #b4237e;
+  --tok-string: #0a7d55;
+  --tok-tag: #2463d6;
+  --tok-attr: #8a4f00;
+  --tok-comment: #707078;
+
+  --glass-surface: var(--stage);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --background: #08090a;
+  --foreground: #f4f4f5;
+  --muted: #131416;
+  --muted-foreground: #8e8f98;
+  --faint: #7c7d85;
+  --border: rgba(255, 255, 255, 0.075);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --stage: #121315;
+  --code: #0d0e10;
+  --surface: #0d0e10;
+
+  --ring: #3291ff;
+
+  --rail: rgba(220, 230, 255, 0.08);
+  --node: rgba(220, 230, 255, 0.24);
+
+  --kind-new: #4fd6a0;
+  --kind-improved: #7cb0ff;
+  --kind-fixed: #f2c27b;
+  --kind-removed: #f58aa6;
+
+  --tok-keyword: #f37ac2;
+  --tok-string: #6fd3a3;
+  --tok-tag: #7cb0ff;
+  --tok-attr: #f2c27b;
+  --tok-comment: #7b7b85;
+
+  color-scheme: dark;
+}
+
+html {
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--brand) 25%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+button,
+a,
+summary,
+[role='button'],
+[role='slider'],
+[role='switch'],
+[role='tab'] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ── Press utility ── */
+.press {
+  transition-property: color, background-color, border-color, box-shadow, opacity, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.press:not(:disabled):active {
+  scale: 0.96;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .press:not(:disabled):active {
+    scale: 1;
+  }
+}
+
+/* ── Syntax tokens ── */
+.tok-keyword { color: var(--tok-keyword); }
+.tok-string { color: var(--tok-string); }
+.tok-tag { color: var(--tok-tag); }
+.tok-attr { color: var(--tok-attr); }
+.tok-comment { color: var(--tok-comment); font-style: italic; }
+
+/* ── The frame: rails + corner rivets ── */
+.site-column {
+  position: relative;
+  margin-inline: auto;
+  width: calc(100% - 2rem);
+  max-width: 1320px;
+  border-left: 1px solid var(--rail);
+  border-right: 1px solid var(--rail);
+}
+
+@media (min-width: 640px) {
+  .site-column {
+    width: calc(100% - 3rem);
+  }
+}
+
+.frame-section {
+  border-top: 1px solid var(--rail);
+}
+
+.rivet {
+  position: absolute;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--background);
+  box-shadow: 0 0 0 1px var(--node);
+  pointer-events: none;
+}
+
+.rivet-tl { left: -0.5px; top: -0.5px; translate: -50% -50%; }
+.rivet-tr { right: -0.5px; top: -0.5px; translate: 50% -50%; }
+.rivet-bl { left: -0.5px; bottom: -0.5px; translate: -50% 50%; }
+.rivet-br { right: -0.5px; bottom: -0.5px; translate: 50% 50%; }
+
+/* ── Entrance animation ── */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(var(--rise, 20%));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-entered]) .enter {
+    animation: rise-in 1s var(--ease-css) both;
+    animation-delay: var(--d, 0s);
+  }
+}
+
+/* ── Copy icon swap ── */
+.icon-swap {
+  display: grid;
+}
+
+.icon-swap > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 200ms var(--ease-out),
+    scale 200ms var(--ease-out),
+    filter 200ms var(--ease-out);
+}
+
+.icon-swap > [data-shown='false'] {
+  opacity: 0;
+  scale: 0.25;
+  filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-swap > * {
+    transition: opacity 150ms ease-out;
+  }
+  .icon-swap > [data-shown='false'] {
+    scale: 1;
+    filter: none;
+  }
+}

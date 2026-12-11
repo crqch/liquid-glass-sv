@@ -1,0 +1,62 @@
+# Liquid Glass UI for Svelte
+
+> Open-source liquid glass components for Svelte 5, drawn in WebGL2 with real refraction, chromatic dispersion, and damped spring physics.
+> Ported from bilalgursen/liquid-glass to Svelte 5 by Michał Kosior.
+
+- Repository: https://github.com/crqch/liquid-glass-sv
+- License: MIT
+
+## Installation
+
+```bash
+bun add liquid-glass-svelte
+```
+
+Import the kit stylesheet once in your root layout or entry file:
+
+```ts
+import 'liquid-glass-svelte/glass.css'
+```
+
+## Quick Example
+
+```svelte
+<script lang="ts">
+  import { GlassButton, GlassTabs } from 'liquid-glass-svelte'
+  let view = $state('week')
+</script>
+
+<GlassTabs
+  aria-label="View"
+  bind:value={view}
+  options={[
+    { value: 'week', label: 'Week' },
+    { value: 'month', label: 'Month' },
+  ]}
+/>
+<GlassButton material="tinted" color="#0ea5e9">
+  Save
+</GlassButton>
+```
+
+## Exported Components
+
+- `GlassLayer` — turns any positioned `[data-glass-host]` element into a WebGL2 refracting lens.
+- `GlassCard` — frosted/refracting container with radial rim optics.
+- `GlassButton` — pill/rounded button with hover swell, press growth, gel pull, and async pending state.
+- `GlassActionButton` — async action button with gooey droplet merge, spinner, check draw, and optional `sweep`.
+- `GlassBadge` — flowing marquee glass pill badge.
+- `GlassButtonGroup` (`GlassButtonGroupItem`, `GlassButtonGroupSeparator`, `GlassButtonGroupText`) — shared glass ARIA toolbar with roving tabindex and `reveal` icon labels.
+- `GlassSlideToConfirm` — spring-coupled drag-to-confirm slider with membrane fill bridge, flick detection, and `mirror` rim reflection.
+- `GlassLens` & `GlassTabs` — travelling magnifying glass lens and ARIA tablist.
+- `GlassDialog` — modal, alertdialog, and inline glass dialogs with focus trapping.
+- `GlassToaster` & `glassToast` — imperative WebGL2 refracting notifications with swipe-to-dismiss.
+- `GlassPopupAnchor`, `GlassPopupSurface`, `GlassPopupText`, `createGlassPopup` — unified-body popup engine (`stretch`, `morph`, `grow`).
+- `GlassPopover`, `GlassSelect`, `GlassMenu`, `GlassDropdownMenu` — accessible floating glass popups.
+- `GlassInput` & `GlassSearch` — liquid glass text input and expanding live search bar.
+- `GlassAccordion` — collapsible glass sections (`basic` and `tiles` variants).
+- `GlassCarousel` — horizontal/vertical drag-and-snap glass carousel with progressive edge blur.
+- `GlassDateReel` — 3-column wheel date picker with refracting center lens.
+- `GlassCheckbox` (`Checkbox`), `GlassSwitch` (`Switch`), `GlassRangeSlider` (`RangeSlider`) — native WebGL2 glass form controls.
+- `sweepPage`, `sweepFrom`, `pullPage`, `leanPage`, `warmLean` — view-transition distortion wave and page-lean helpers.
+- `setGlassTempo`, `glassTempo`, `QUICK` — global animation tempo control (`default` / `quick`).

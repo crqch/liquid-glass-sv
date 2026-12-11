@@ -1,0 +1,836 @@
+/*
+ * Liquid Glass for Svelte — kit styles.
+ * Ported from bilalgursen/liquid-glass (MIT). The host reset and keyframes are kept
+ * exactly as the engine expects; the component looks below are plain CSS equivalents of
+ * the original Tailwind classes.
+ */
+
+/* ------------------------------------------------------------------------------------------------
+ * Engine contracts
+ * ---------------------------------------------------------------------------------------------- */
+
+[data-glass-tempo='quick'] {
+  --glass-swap-time: 0.25s;
+  --glass-swap-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --glass-letter-time: 0.25s;
+  --glass-letter-ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+[data-glass-tempo='default'] {
+  --glass-swap-time: 0.38s;
+  --glass-swap-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --glass-letter-time: 0.4s;
+  --glass-letter-ease: ease-out;
+}
+
+/* Layered, so a utility class on the host (absolute, fixed) still wins over relative. */
+@layer components {
+  :where([data-glass-host]) {
+    position: relative;
+    isolation: isolate;
+  }
+}
+/* Unlayered on purpose: once the glass draws, it must beat the host's own fill utilities. */
+[data-glass-host],
+[data-glass-anchor] {
+  -webkit-tap-highlight-color: transparent;
+}
+[data-glass-host][data-glass-ready] {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+@keyframes glass-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+[data-glass-marquee] {
+  animation: glass-marquee var(--glass-marquee-duration, 5s) linear infinite;
+}
+/* Swapped labels and icons rise from a soft blur; a check draws itself in. */
+@keyframes glass-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(4px);
+  }
+}
+[data-glass-in] {
+  animation: glass-in var(--glass-swap-time, 0.38s) var(--glass-swap-ease, cubic-bezier(0.2, 0.8, 0.2, 1))
+    both;
+}
+/* What a button says changes letter by letter, each letter out of a blur and the dark. */
+@keyframes glass-letter {
+  from {
+    opacity: 0;
+    filter: blur(10px) brightness(0);
+  }
+}
+[data-glass-letter] {
+  animation: glass-letter var(--glass-letter-time, 0.4s) var(--glass-letter-ease, ease-out) both;
+  animation-delay: calc(var(--glass-c, 0) * 0.01s);
+}
+@keyframes glass-draw {
+  from {
+    stroke-dashoffset: 25;
+  }
+}
+[data-glass-draw] {
+  stroke-dasharray: 25;
+  animation: glass-draw 0.42s cubic-bezier(0.65, 0, 0.35, 1) 0.12s both;
+}
+@keyframes glass-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+[data-glass-spin] {
+  animation: glass-spin 0.8s linear infinite;
+}
+[data-glass-ready] [data-glass-fallback] {
+  visibility: hidden;
+}
+[data-glass-ready] [data-glass-fallback] [data-glass-marquee] {
+  animation: none;
+}
+@keyframes glass-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes glass-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-glass-marquee],
+  [data-glass-draw] {
+    animation: none;
+  }
+  [data-glass-in],
+  [data-glass-letter] {
+    animation: glass-fade 0.15s ease-out both;
+  }
+  [data-glass-spin] {
+    animation: glass-breathe 1.6s ease-in-out infinite;
+  }
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Small utilities
+ * ---------------------------------------------------------------------------------------------- */
+
+.lg-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.lg-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+.lg-icon svg {
+  display: block;
+  width: 1em;
+  height: 1em;
+}
+
+/* A shared focus ring, like the kit's. */
+[data-glass-host]:focus-visible,
+.lg-focusable:focus-visible {
+  outline: 2px solid #3291ff;
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Fallback looks
+ *
+ * The host keeps this look until the engine's first frame, then `[data-glass-ready]` removes it.
+ * Without WebGL2 it stays forever, so it must be a good, usable control on its own.
+ * ---------------------------------------------------------------------------------------------- */
+
+.lg-glass-fallback {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.6);
+  color: #171717;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+[data-theme='dark'] .lg-glass-fallback {
+  border-color: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lg-glass-fallback {
+    border-color: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+}
+[data-glass-tone='dark'].lg-glass-fallback {
+  color: #fff;
+}
+[data-glass-tone='light'].lg-glass-fallback {
+  color: #171717;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * GlassButton
+ * ---------------------------------------------------------------------------------------------- */
+
+.lg-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding: 0 1.25rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.lg-btn--pill {
+  border-radius: 9999px;
+}
+.lg-btn[data-size='sm'] {
+  height: 2rem;
+  gap: 0.375rem;
+  padding: 0 1rem;
+  font-size: 0.8125rem;
+}
+.lg-btn[data-size='lg'] {
+  height: 3rem;
+  padding: 0 1.5rem;
+  font-size: 0.9375rem;
+}
+.lg-btn[data-size='xl'] {
+  height: 4rem;
+  gap: 0.625rem;
+  padding: 0 2rem;
+  font-size: 1.125rem;
+}
+.lg-btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.lg-btn[data-size='sm'] svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.lg-btn[data-size='lg'] svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.lg-btn[data-size='xl'] svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.lg-btn:disabled,
+.lg-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.lg-btn[data-material='tinted'] {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.lg-btn__swap {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * GlassCard
+ * ---------------------------------------------------------------------------------------------- */
+
+.lg-card {
+  border: 1px solid transparent;
+  border-radius: 28px;
+  background: rgb(255 255 255 / var(--lg-card-tint, 0.85));
+  color: #171717;
+  -webkit-backdrop-filter: blur(var(--lg-card-blur, 3px)) saturate(150%);
+  backdrop-filter: blur(var(--lg-card-blur, 3px)) saturate(150%);
+}
+[data-theme='dark'] .lg-card {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgb(40 40 40 / var(--lg-card-tint-dark, 0.62));
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lg-card {
+    border-color: rgba(255, 255, 255, 0.45);
+    background: rgb(40 40 40 / var(--lg-card-tint-dark, 0.62));
+    color: #fff;
+  }
+}
+[data-glass-tone='dark'].lg-card {
+  color: #fff;
+}
+[data-glass-tone='light'].lg-card {
+  color: #171717;
+}
+[data-material='tinted'].lg-card {
+  border-color: transparent;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.lg-card--round {
+  border-radius: 28px;
+}
+.lg-card__shadow {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  box-shadow:
+    0 16.5px 36px rgba(0, 0, 0, 0.08),
+    0 26.4px 55.9px rgba(0, 0, 0, 0.08);
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * GlassBadge
+ * ---------------------------------------------------------------------------------------------- */
+
+.lg-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 4rem;
+  height: 1.375rem;
+  overflow: visible;
+  border-radius: 9999px;
+  background: #3291ff;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * GlassActionButton
+ * ---------------------------------------------------------------------------------------------- */
+
+.lg-action {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 2.5rem;
+  padding: 0 2.25rem 0 1.25rem;
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.lg-action[data-size='sm'] {
+  height: 2rem;
+  padding: 0 1.875rem 0 1rem;
+  font-size: 0.8125rem;
+}
+.lg-action[data-size='lg'] {
+  height: 3rem;
+  padding: 0 2.625rem 0 1.5rem;
+  font-size: 0.9375rem;
+}
+.lg-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.lg-action[aria-disabled='true'] {
+  cursor: default;
+}
+.lg-action__label {
+  position: relative;
+  display: inline-flex;
+  box-sizing: content-box;
+  margin: -1rem;
+  padding: 1rem;
+  overflow: hidden;
+  transition: width 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  mask-image:
+    linear-gradient(to right, transparent, #000 8px, #000 calc(100% - 8px), transparent),
+    linear-gradient(to bottom, transparent, #000 8px, #000 calc(100% - 8px), transparent);
+  mask-composite: intersect;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 8px, #000 calc(100% - 8px), transparent),
+    linear-gradient(to bottom, transparent, #000 8px, #000 calc(100% - 8px), transparent);
+  -webkit-mask-composite: source-in;
+}
+.lg-action__sizer {
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+}
+.lg-action__spacer {
+  flex-shrink: 0;
+  height: 1px;
+  transition: width 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lg-action__drop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition:
+    translate 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    scale 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lg-action[data-size='sm'] .lg-action__drop {
+  width: 2rem;
+  height: 2rem;
+}
+.lg-action[data-size='lg'] .lg-action__drop {
+  width: 3rem;
+  height: 3rem;
+}
+.lg-action__drop svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.lg-action[data-size='sm'] .lg-action__drop svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.lg-action[data-size='lg'] .lg-action__drop svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.lg-action__divider {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * GlassButtonGroup
+ * ---------------------------------------------------------------------------------------------- */
+
+.lg-group {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  color: #171717;
+  background: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lg-group[data-orientation='vertical'] {
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0.25rem;
+}
+.lg-group[data-size='sm'] {
+  padding: 0.125rem;
+}
+.lg-group[data-size='sm'][data-orientation='vertical'] {
+  border-radius: 16px;
+}
+.lg-group[data-orientation='vertical'] {
+  border-radius: 20px;
+}
+.lg-group[data-size='lg'][data-orientation='vertical'] {
+  border-radius: 24px;
+}
+.lg-group[data-material='clear'] {
+  background: rgba(255, 255, 255, 0.6);
+  color: #171717;
+}
+[data-theme='dark'] .lg-group[data-material='clear'] {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lg-group[data-material='clear'] {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+}
+.lg-group[data-material='clear'][data-glass-tone='dark'] {
+  color: #fff;
+}
+.lg-group[data-material='clear'][data-glass-tone='light'] {
+  color: #171717;
+}
+.lg-group[data-nested='true'] {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+.lg-group__item {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 2rem;
+  min-width: 2rem;
+  padding: 0 0.875rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  outline: none;
+}
+.lg-group[data-size='sm'] .lg-group__item {
+  height: 1.75rem;
+  min-width: 1.75rem;
+  gap: 0.375rem;
+  padding: 0 0.75rem;
+  font-size: 0.8125rem;
+}
+.lg-group[data-size='lg'] .lg-group__item {
+  height: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0 1.125rem;
+  font-size: 0.9375rem;
+}
+.lg-group__item svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.lg-group[data-size='sm'] .lg-group__item svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+.lg-group[data-size='lg'] .lg-group__item svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.lg-group__item:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.lg-group__separator {
+  flex-shrink: 0;
+  width: 1px;
+  height: 1rem;
+  margin: 0 0.125rem;
+  background: currentColor;
+  opacity: 0.2;
+}
+.lg-group[data-size='sm'] .lg-group__separator {
+  height: 0.875rem;
+}
+.lg-group[data-size='lg'] .lg-group__separator {
+  height: 1.25rem;
+}
+.lg-group[data-orientation='vertical'] .lg-group__separator {
+  width: auto;
+  height: 1px;
+  margin: 0.125rem 0.625rem;
+}
+.lg-group__text {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 2rem;
+  padding: 0 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.7;
+}
+.lg-group[data-size='sm'] .lg-group__text {
+  height: 1.75rem;
+  padding: 0 0.75rem;
+  font-size: 0.8125rem;
+}
+.lg-group[data-size='lg'] .lg-group__text {
+  height: 2.5rem;
+  padding: 0 1.125rem;
+  font-size: 0.9375rem;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * GlassSlideToConfirm
+ * ---------------------------------------------------------------------------------------------- */
+
+.lg-slide {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 3rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #525252;
+  cursor: grab;
+  outline: none;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[data-theme='dark'] .lg-slide {
+  color: #d4d4d4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lg-slide {
+    color: #d4d4d4;
+  }
+}
+.lg-slide[data-size='sm'] {
+  height: 2.5rem;
+  font-size: 0.8125rem;
+}
+.lg-slide[data-size='lg'] {
+  height: 3.5rem;
+  font-size: 0.9375rem;
+}
+.lg-slide[data-size='xl'] {
+  height: 6rem;
+  font-size: 1.25rem;
+}
+.lg-slide[data-disabled] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.lg-slide[aria-disabled='true'] {
+  cursor: default;
+}
+.lg-slide__track {
+  position: absolute;
+  inset: 0;
+}
+.lg-slide__bed {
+  position: absolute;
+  top: -0.5rem;
+  bottom: -0.5rem;
+  left: 0;
+  right: 0;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.06);
+  clip-path: inset(8px 0 round 999px);
+}
+[data-theme='dark'] .lg-slide__bed {
+  background: rgba(255, 255, 255, 0.1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lg-slide__bed {
+    background: rgba(255, 255, 255, 0.1);
+  }
+}
+.lg-slide__done {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  opacity: 0;
+}
+.lg-slide__status {
+  position: absolute;
+  top: 0;
+  right: 100%;
+  display: flex;
+  height: 100%;
+  align-items: center;
+  padding-right: 0.75rem;
+  color: #171717;
+  opacity: 0;
+}
+[data-theme='dark'] .lg-slide__status {
+  color: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .lg-slide__status {
+    color: #fff;
+  }
+}
+.lg-slide__label {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 0.5rem;
+}
+.lg-slide[data-size='sm'] .lg-slide__label {
+  left: 2.5rem;
+}
+.lg-slide[data-size='lg'] .lg-slide__label {
+  left: 3.5rem;
+}
+.lg-slide[data-size='xl'] .lg-slide__label {
+  left: 6rem;
+}
+.lg-slide__label[data-failed='true'] {
+  color: #dc2626;
+}
+.lg-slide__fill {
+  position: absolute;
+  top: -0.25rem;
+  left: 0.25rem;
+  overflow: hidden;
+  width: 2.5rem;
+  height: 3.5rem;
+  border-radius: 9999px;
+  clip-path: inset(8px 0 round 999px);
+}
+.lg-slide[data-size='sm'] .lg-slide__fill {
+  width: 2rem;
+  height: 3rem;
+}
+.lg-slide[data-size='lg'] .lg-slide__fill {
+  width: 3rem;
+  height: 4rem;
+}
+.lg-slide[data-size='xl'] .lg-slide__fill {
+  width: 5.5rem;
+  height: 6.5rem;
+}
+.lg-slide__copy {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+}
+.lg-slide__thumb {
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  z-index: 40;
+  display: flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  color: #171717;
+  transition: color 150ms ease;
+}
+.lg-slide[data-size='sm'] .lg-slide__thumb {
+  width: 2rem;
+  height: 2rem;
+}
+.lg-slide[data-size='lg'] .lg-slide__thumb {
+  width: 3rem;
+  height: 3rem;
+}
+.lg-slide[data-size='xl'] .lg-slide__thumb {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+.lg-slide[data-size='xl'] .lg-slide__thumb {
+  left: 0.25rem;
+}
+.lg-slide__thumb svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+.lg-slide[data-size='sm'] .lg-slide__thumb svg {
+  width: 1rem;
+  height: 1rem;
+}
+.lg-slide[data-size='lg'] .lg-slide__thumb svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.lg-slide[data-size='xl'] .lg-slide__thumb svg {
+  width: 2rem;
+  height: 2rem;
+}
+.lg-slide__disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.14),
+    0 3px 8px rgba(0, 0, 0, 0.12);
+}
+[data-glass-moving] .lg-slide__disc {
+  opacity: 0;
+}
+.lg-slide__mark {
+  position: relative;
+  display: flex;
+}
+.lg-slide__glyph,
+.lg-slide__spinner,
+.lg-slide__check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lg-slide__spinner,
+.lg-slide__check {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.lg-slide__thumb[data-confirmed] .lg-slide__spinner {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------------------------------------------
+ * Demo chrome support
+ * ---------------------------------------------------------------------------------------------- */
+
+.lg-demo-icon {
+  width: 1em;
+  height: 1em;
+}
