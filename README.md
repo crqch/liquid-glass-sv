@@ -1,8 +1,8 @@
 # @crqch/liquid-glass-svelte
 
-> **Experimental — not production-ready.** This is an early Svelte 5 port of the React kit. The API, visuals and behaviour can change between commits. Pin an exact pre-release version, and expect rough edges.
+> **Experimental: not production-ready.** This is an early Svelte 5 port of the React kit. The API, visuals and behaviour can change between commits. Pin an exact pre-release version, and expect rough edges.
 >
-> Current version: **`0.2.0-alpha.0`**, published under the npm **`alpha`** tag.
+> Current version: **`0.2.0-alpha.0`**. It is published on the npm **`latest`** tag, so no tag is needed when installing.
 
 An **experimental** Svelte 5 port of [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) by Michał Kosior: refracting WebGL2 lenses with spring physics.
 
@@ -18,11 +18,11 @@ An **experimental** Svelte 5 port of [bilalgursen/liquid-glass](https://github.c
 ## Installation
 
 ```bash
-# The alpha tag (currently 0.2.0-alpha.0), still experimental software
-bun add @crqch/liquid-glass-svelte@alpha
+# No tag needed: latest currently points at the experimental alpha
+bun add @crqch/liquid-glass-svelte
 ```
 
-Or pin the version explicitly:
+Or pin the pre-release explicitly:
 
 ```bash
 bun add @crqch/liquid-glass-svelte@0.2.0-alpha.0
