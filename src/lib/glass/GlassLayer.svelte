@@ -326,6 +326,9 @@ $effect(() => {
   if (from === next) return
   lastDroplet = next
   dropletRef = next
+  // A change of mode has to wake the engine even when the glass never swells (Search's row of
+  // droplets is glass that holds still): a sleeping glass would keep the old shape.
+  pokeRef?.()
   if (from !== 'none' && next !== 'none') nodRef?.()
 })
 

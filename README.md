@@ -4,6 +4,7 @@ Liquid glass controls for Svelte 5: refracting WebGL2 lenses with spring physics
 A full Svelte 5 port of [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) by Michał Kosior.
 
 - **Website:** https://glass.crqch.dev
+- **Docs:** https://glass.crqch.dev/docs
 - **Repository:** https://github.com/crqch/liquid-glass-sv
 - **License:** MIT
 
@@ -39,7 +40,7 @@ import '@crqch/liquid-glass-svelte/glass.css'
     { value: 'month', label: 'Month' },
   ]}
 />
-<GlassButton material="tinted" color="#0ea5e9">
+<GlassButton material="tinted" style="background: #0ea5e9; color: #fff">
   Save
 </GlassButton>
 ```

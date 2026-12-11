@@ -1,12 +1,10 @@
 <script lang="ts">
-  import type { SiteView } from './Header.svelte'
-
   let {
     components,
     onNavigate,
   }: {
     components: readonly { slug: string; name: string }[]
-    onNavigate: (view: SiteView, targetId?: string) => void
+    onNavigate: (to: string) => void
   } = $props()
 
   const LOGO_MARK = [
@@ -23,7 +21,7 @@
     <i aria-hidden="true" class="rivet rivet-tr"></i>
 
     <div class="footer-brand">
-      <button type="button" class="footer-logo press" onclick={() => onNavigate('home')} aria-label="Liquid Glass UI">
+      <button type="button" class="footer-logo press" onclick={() => onNavigate('/')} aria-label="Liquid Glass UI">
         <svg viewBox="0 0 219 347" fill="currentColor" aria-hidden="true" class="footer-mark">
           {#each LOGO_MARK as d}
             <path {d} fill-rule="evenodd" clip-rule="evenodd" />
@@ -42,10 +40,10 @@
 
     <div class="footer-col">
       <p class="footer-head">Start</p>
-      <button type="button" class="footer-link" onclick={() => onNavigate('home')}>Home</button>
-      <button type="button" class="footer-link" onclick={() => onNavigate('components')}>Components Gallery</button>
-      <button type="button" class="footer-link" onclick={() => onNavigate('home', 'start')}>Installation</button>
-      <button type="button" class="footer-link" onclick={() => onNavigate('components', 'comp-optics-lab')}>Optics Lab</button>
+      <button type="button" class="footer-link" onclick={() => onNavigate('/')}>Home</button>
+      <button type="button" class="footer-link" onclick={() => onNavigate('/docs')}>Documentation</button>
+      <button type="button" class="footer-link" onclick={() => onNavigate('/docs/installation')}>Installation</button>
+      <button type="button" class="footer-link" onclick={() => onNavigate('/docs/ai')}>For AI agents</button>
     </div>
 
     <div class="footer-col footer-col-wide">
@@ -55,7 +53,7 @@
           <button
             type="button"
             class="footer-link"
-            onclick={() => onNavigate('components', `comp-${comp.slug}`)}
+            onclick={() => onNavigate(`/docs/${comp.slug}`)}
           >
             {comp.name}
           </button>
@@ -66,6 +64,7 @@
     <div class="footer-col">
       <p class="footer-head">Resources</p>
       <a href="/llms.txt" class="footer-link">llms.txt</a>
+      <a href="https://github.com/crqch/liquid-glass-sv/releases" target="_blank" rel="noreferrer" class="footer-link">Changelog</a>
       <a href="https://github.com/crqch/liquid-glass-sv" target="_blank" rel="noreferrer" class="footer-link">GitHub</a>
     </div>
   </div>
