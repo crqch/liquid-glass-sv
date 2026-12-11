@@ -3,6 +3,7 @@
 > Open-source liquid glass components for Svelte 5, drawn in WebGL2 with real refraction, chromatic dispersion, and damped spring physics.
 > Ported from bilalgursen/liquid-glass to Svelte 5 by Michał Kosior.
 
+- Website: https://glass.crqch.dev
 - Repository: https://github.com/crqch/liquid-glass-sv
 - License: MIT
 
