@@ -8,7 +8,7 @@
   <GlassRangeSlider
     bind:value={brightness}
     label="Brightness"
-    size="lg"
+    size="md"
     startIcon="moon"
     endIcon="sun"
     showValue
