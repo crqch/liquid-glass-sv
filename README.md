@@ -1,10 +1,9 @@
 # @crqch/liquid-glass-svelte
 
-> **Experimental: not production-ready.** This is an early Svelte 5 port of the React kit. The API, visuals and behaviour can change between commits. Pin an exact pre-release version, and expect rough edges.
->
-> Current version: **`0.2.0-alpha.0`**. It is published on the npm **`latest`** tag, so no tag is needed when installing.
+> [!WARNING]
+> **Experimental.** This library is in an experimental state. Its API, visuals and behaviour may change between releases.
 
-An **experimental** Svelte 5 port of [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) by Michał Kosior: refracting WebGL2 lenses with spring physics.
+A Svelte 5 port of [bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass) by Michał Kosior: refracting WebGL2 lenses with spring physics.
 
 - **Website:** https://glass.crqch.dev
 - **Docs:** https://glass.crqch.dev/docs
@@ -18,20 +17,13 @@ An **experimental** Svelte 5 port of [bilalgursen/liquid-glass](https://github.c
 ## Installation
 
 ```bash
-# No tag needed: latest currently points at the experimental alpha
 bun add @crqch/liquid-glass-svelte
-```
-
-Or pin the pre-release explicitly:
-
-```bash
-bun add @crqch/liquid-glass-svelte@0.2.0-alpha.0
 ```
 
 Import the kit stylesheet once in your root layout or entry file:
 
 ```ts
-import '@crqch/liquid-glass-svelte/glass.css'
+import "@crqch/liquid-glass-svelte/glass.css";
 ```
 
 ## Quick Example

@@ -13,6 +13,7 @@ export type Block =
   | { type: 'h'; text: string }
   | { type: 'list'; items: string[] }
   | { type: 'note'; text: string }
+  | { type: 'warning'; text: string }
   | { type: 'demo'; id: string; title?: string }
   | { type: 'code'; code: string; title?: string }
   | { type: 'install' }
@@ -87,6 +88,10 @@ const EVERY_PAGE: DocPage[] = [
     title: 'Installation',
     description: 'Add the package, import the stylesheet once, and use every glass control like any Svelte component.',
     blocks: [
+      {
+        type: 'warning',
+        text: 'This library is in an experimental state. Its API, visuals and behaviour may change between releases.',
+      },
       h('Requirements'),
       {
         type: 'list',
@@ -98,10 +103,6 @@ const EVERY_PAGE: DocPage[] = [
       },
       h('With the package'),
       { type: 'install' },
-      {
-        type: 'note',
-        text: 'The current release is the experimental `0.2.0-alpha.0`. The plain install command resolves it from npm\'s `latest` tag, so no dist-tag is needed; pin `@0.2.0-alpha.0` for a fixed build.',
-      },
       p(
         'Import the stylesheet once in your root layout or entry file. It carries the engine contracts, the CSS fallbacks and the keyframes the components use.',
       ),
