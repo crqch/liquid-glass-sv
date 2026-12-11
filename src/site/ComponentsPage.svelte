@@ -193,7 +193,7 @@
     { value: 'tabs', label: 'GlassTabs', description: 'Sliding liquid lens tabs' },
     { value: 'dialog', label: 'GlassDialog', description: 'Elevated modal glass pane' },
     { value: 'toast', label: 'GlassToaster', description: 'Page-gathering toast stack' },
-    { value: 'reel', label: 'GlassDateReel', description: '3-column iOS drum picker' },
+    { value: 'reel', label: 'GlassDateReel', description: 'Date and time wheels in one band' },
   ]
   const searchLayers: GlassSearchLayer[] = [
     {
@@ -235,7 +235,18 @@
   ]
 
   // 17. GlassDateReel
-  let reelDate = $state(new Date(2026, 5, 15))
+  let reelDate = $state<string | null>('2026-06-15T09:00')
+  const reelLabel = $derived(
+    reelDate
+      ? new Date(reelDate).toLocaleString(undefined, {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit',
+        })
+      : 'empty',
+  )
 
   // 18-20. Controls
   let cbOne = $state(true)
@@ -708,10 +719,10 @@
       <article id="comp-date-reel" class="tile">
         <header class="tile-head">
           <h2>GlassDateReel</h2>
-          <span class="tile-tag">{reelDate.toLocaleDateString()}</span>
+          <span class="tile-tag">{reelLabel}</span>
         </header>
         <div class="stage">
-          <GlassDateReel bind:value={reelDate} size="md" />
+          <GlassDateReel bind:value={reelDate} aria-label="Send at" minuteStep={5} />
         </div>
       </article>
 

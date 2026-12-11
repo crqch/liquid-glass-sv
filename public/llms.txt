@@ -57,7 +57,7 @@ import '@crqch/liquid-glass-svelte/glass.css'
 - `GlassInput` & `GlassSearch` — liquid glass text input and expanding live search bar.
 - `GlassAccordion` — collapsible glass sections (`basic` and `tiles` variants).
 - `GlassCarousel` — horizontal/vertical drag-and-snap glass carousel with progressive edge blur.
-- `GlassDateReel` — 3-column wheel date picker with refracting center lens.
+- `GlassDateReel` — date and time picker of wheels that turn through one band: ISO string values, locale order and clock, typing, keyboard, `minuteStep`, `min`/`max`, `unavailable`, form submission and a controller.
 - `GlassCheckbox` (`Checkbox`), `GlassSwitch` (`Switch`), `GlassRangeSlider` (`RangeSlider`) — native WebGL2 glass form controls.
 - `sweepPage`, `sweepFrom`, `pullPage`, `leanPage`, `warmLean` — view-transition distortion wave and page-lean helpers.
 - `setGlassTempo`, `glassTempo`, `QUICK` — global animation tempo control (`default` / `quick`).
