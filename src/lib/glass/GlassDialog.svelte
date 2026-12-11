@@ -128,6 +128,7 @@ const descId = `${uid}-desc`
 let mounted = $state(untrack(() => open))
 let phase = $state<'entering' | 'entered' | 'leaving'>(untrack(() => (open ? 'entered' : 'entering')))
 let panelEl = $state<HTMLDivElement | undefined>()
+let dialogEl = $state<HTMLDialogElement | undefined>()
 let previouslyFocused: HTMLElement | null = null
 let leaveTimer = 0
 
@@ -189,10 +190,13 @@ $effect(() => {
     const reduced =
       typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
     leaveTimer = window.setTimeout(() => {
+      // Closing a modal returns focus to where it was before it opened; removing an open dialog
+      // does not, so close it first and only put focus back ourselves if it did not.
+      dialogEl?.close()
       mounted = false
       const prev = previouslyFocused
       previouslyFocused = null
-      if (prev && prev.isConnected) {
+      if (prev && prev.isConnected && (inline || document.activeElement === document.body)) {
         prev.focus({ preventScroll: true })
       }
     }, reduced ? 0 : 160)
@@ -241,6 +245,28 @@ function handleBackdropClick(event: MouseEvent) {
   }
 }
 
+function handleDialogClick(event: MouseEvent) {
+  if (event.target !== event.currentTarget) return
+  if (canBackdropClose) {
+    closeDialog()
+  }
+}
+
+// A modal <dialog> lives in the browser's top layer, over every stacking context on the page.
+// A fixed div inside a component (a tile with its own z-index, say) is trapped in that
+// component's stacking context, and later siblings paint over it and its backdrop.
+$effect(() => {
+  const el = dialogEl
+  if (!el || !mounted) return
+  if (!el.open) {
+    try {
+      el.showModal()
+    } catch {
+      el.setAttribute('open', '')
+    }
+  }
+})
+
 const scrimAlpha = $derived(Math.min(1, Math.max(0, dim)))
 const paneStyle = $derived(
   `--lg-dialog-tint:${Math.min(1, Math.max(0, tint))};` +
@@ -253,89 +279,109 @@ const paneStyle = $derived(
   {@render trigger({ open: openDialog, close: closeDialog, isOpen: open })}
 {/if}
 
-{#if mounted}
+{#snippet dialogPane(native: boolean)}
   <div
-    class="lg-dialog-root"
-    class:lg-dialog-root--inline={inline}
+    bind:this={panelEl}
+    role={native ? undefined : role}
+    aria-modal={native ? undefined : 'true'}
+    aria-labelledby={native ? undefined : title ? titleId : undefined}
+    aria-describedby={native ? undefined : description ? descId : undefined}
+    aria-label={native ? undefined : !title ? ariaLabel : undefined}
+    tabindex="-1"
+    data-glass-host=""
     data-glass-skip=""
+    data-material={material}
     data-starting-style={phase === 'entering' ? '' : undefined}
     data-ending-style={phase === 'leaving' ? '' : undefined}
+    class="lg-dialog {material === 'clear' ? 'lg-glass-fallback' : ''} {role === 'alertdialog' ? 'lg-dialog--alert' : ''} {className}"
+    style={paneStyle}
+    onkeydown={native ? undefined : handleKeyDown}
+    {...rest}
   >
-    {#if scrimAlpha > 0}
-      <!-- svelte-ignore a11y_click_events_have_key_events -->
-      <!-- svelte-ignore a11y_no_static_element_interactions -->
-      <div
-        class="lg-dialog-backdrop {backdropClass}"
-        class:lg-dialog-backdrop--inline={inline}
-        data-glass-skip=""
-        data-starting-style={phase === 'entering' ? '' : undefined}
-        data-ending-style={phase === 'leaving' ? '' : undefined}
-        style:--lg-dialog-dim="{scrimAlpha * 100}%"
-        onclick={handleBackdropClick}
-      ></div>
+    <!-- The glass layer must be the host's first child. -->
+    <GlassLayer {material} {tint} {blur} swell={false} optics={glass} />
+    <span aria-hidden="true" class="lg-dialog__shadow"></span>
+
+    {#if icon}
+      <div aria-hidden="true" class="lg-dialog__icon">
+        {@render icon()}
+      </div>
     {/if}
 
-    <div
-      bind:this={panelEl}
+    {#if title}
+      <h2 id={titleId} class="lg-dialog__title">
+        {#if typeof title === 'string'}
+          {title}
+        {:else}
+          {@render title()}
+        {/if}
+      </h2>
+    {/if}
+
+    {#if description}
+      <p id={descId} class="lg-dialog__description">
+        {#if typeof description === 'string'}
+          {description}
+        {:else}
+          {@render description()}
+        {/if}
+      </p>
+    {/if}
+
+    {#if children}
+      <div class="lg-dialog__body">
+        {@render children({ close: closeDialog })}
+      </div>
+    {/if}
+
+    {#if footer}
+      <div class="lg-dialog__footer" class:lg-dialog__footer--stacked={stackFooter}>
+        {@render footer({ close: closeDialog })}
+      </div>
+    {/if}
+  </div>
+{/snippet}
+
+{#if mounted}
+  {#if inline}
+    <div class="lg-dialog-root lg-dialog-root--inline" data-glass-skip="">
+      {#if scrimAlpha > 0}
+        <!-- svelte-ignore a11y_click_events_have_key_events -->
+        <!-- svelte-ignore a11y_no_static_element_interactions -->
+        <div
+          class="lg-dialog-backdrop lg-dialog-backdrop--inline {backdropClass}"
+          data-glass-skip=""
+          data-starting-style={phase === 'entering' ? '' : undefined}
+          data-ending-style={phase === 'leaving' ? '' : undefined}
+          style:--lg-dialog-dim="{scrimAlpha * 100}%"
+          onclick={handleBackdropClick}
+        ></div>
+      {/if}
+      {@render dialogPane(false)}
+    </div>
+  {:else}
+    <dialog
+      bind:this={dialogEl}
+      class="lg-dialog-modal"
+      data-glass-skip=""
+      data-starting-style={phase === 'entering' ? '' : undefined}
+      data-ending-style={phase === 'leaving' ? '' : undefined}
+      style:--lg-dialog-dim="{scrimAlpha * 100}%"
       {role}
       aria-modal="true"
       aria-labelledby={title ? titleId : undefined}
       aria-describedby={description ? descId : undefined}
       aria-label={!title ? ariaLabel : undefined}
-      tabindex="-1"
-      data-glass-host=""
-      data-glass-skip=""
-      data-material={material}
-      data-starting-style={phase === 'entering' ? '' : undefined}
-      data-ending-style={phase === 'leaving' ? '' : undefined}
-      class="lg-dialog {material === 'clear' ? 'lg-glass-fallback' : ''} {role === 'alertdialog' ? 'lg-dialog--alert' : ''} {className}"
-      style={paneStyle}
       onkeydown={handleKeyDown}
-      {...rest}
+      onclick={handleDialogClick}
+      oncancel={(event) => {
+        event.preventDefault()
+        if (closeOnEscape) closeDialog()
+      }}
     >
-      <!-- The glass layer must be the host's first child. -->
-      <GlassLayer {material} {tint} {blur} swell={false} optics={glass} />
-      <span aria-hidden="true" class="lg-dialog__shadow"></span>
-
-      {#if icon}
-        <div aria-hidden="true" class="lg-dialog__icon">
-          {@render icon()}
-        </div>
-      {/if}
-
-      {#if title}
-        <h2 id={titleId} class="lg-dialog__title">
-          {#if typeof title === 'string'}
-            {title}
-          {:else}
-            {@render title()}
-          {/if}
-        </h2>
-      {/if}
-
-      {#if description}
-        <p id={descId} class="lg-dialog__description">
-          {#if typeof description === 'string'}
-            {description}
-          {:else}
-            {@render description()}
-          {/if}
-        </p>
-      {/if}
-
-      {#if children}
-        <div class="lg-dialog__body">
-          {@render children({ close: closeDialog })}
-        </div>
-      {/if}
-
-      {#if footer}
-        <div class="lg-dialog__footer" class:lg-dialog__footer--stacked={stackFooter}>
-          {@render footer({ close: closeDialog })}
-        </div>
-      {/if}
-    </div>
-  </div>
+      {@render dialogPane(true)}
+    </dialog>
+  {/if}
 {/if}
 
 <style>
@@ -353,6 +399,45 @@ const paneStyle = $derived(
   position: absolute;
 }
 
+/* The modal itself is only the top-layer box: the pane is the glass, centred in it. Everything
+   in the page is under the top layer, whatever stacking context its tile made. */
+.lg-dialog-modal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  overflow: auto;
+  display: grid;
+  place-items: center;
+}
+
+.lg-dialog-modal:not([open]) {
+  display: none;
+}
+
+.lg-dialog-modal::backdrop {
+  background-color: rgb(0 0 0 / var(--lg-dialog-dim, 30%));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.2s ease-out;
+}
+
+.lg-dialog-modal[data-starting-style]::backdrop {
+  opacity: 0;
+}
+
+.lg-dialog-modal[data-ending-style]::backdrop {
+  opacity: 0;
+  transition-duration: 0.15s;
+}
+
 .lg-dialog-backdrop {
   position: fixed;
   inset: 0;
@@ -360,6 +445,8 @@ const paneStyle = $derived(
   border: 0;
   padding: 0;
   background-color: rgb(0 0 0 / var(--lg-dialog-dim, 30%));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   pointer-events: auto;
   opacity: 1;
   transition: opacity 0.2s ease-out;
@@ -601,6 +688,7 @@ const paneStyle = $derived(
 
 @media (prefers-reduced-motion: reduce) {
   .lg-dialog-backdrop,
+  .lg-dialog-modal::backdrop,
   .lg-dialog,
   .lg-dialog__footer :global(button) {
     transition-duration: 0.01ms !important;
