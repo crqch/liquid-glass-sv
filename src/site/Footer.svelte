@@ -73,7 +73,7 @@
     <div class="site-column footer-bottom">
       <i aria-hidden="true" class="rivet rivet-tl"></i>
       <i aria-hidden="true" class="rivet rivet-tr"></i>
-      <p>MIT licensed. Ported to Svelte by <strong class="footer-author">Michał Kosior</strong></p>
+      <p>MIT licensed. Ported to Svelte by <a href="https://crqch.dev" target="_blank" rel="noreferrer" class="footer-author">Michał Kosior</a></p>
       <p class="footer-stack">Svelte · WebGL2 · Runes</p>
     </div>
   </div>
@@ -230,6 +230,12 @@
   .footer-author {
     font-weight: 500;
     color: var(--muted-foreground);
+    text-decoration: none;
+    transition: color 150ms var(--ease-out);
+  }
+
+  .footer-author:hover {
+    color: var(--foreground);
   }
 
   .footer-stack {
