@@ -168,36 +168,37 @@
       <i aria-hidden="true" class="rivet rivet-tl"></i>
       <i aria-hidden="true" class="rivet rivet-tr"></i>
 
-      <p class="set-lead">
-        <span class="set-title">The components.</span>
-        <span class="set-desc">
-          Each one does a single thing the others don't. Nothing repeats, so picking one takes a second.
-        </span>
-      </p>
-
-      <ul class="comp-list">
-        {#each components as comp}
-          <li>
-            <button
-              type="button"
-              class="comp-link"
-              onclick={() => onNavigate(`/docs/${comp.slug}`)}
-            >
-              {comp.name}
-            </button>
-          </li>
-        {/each}
-        <li>
+      <div class="set-layout">
+        <div class="set-head">
+          <h2 class="set-title">The components.</h2>
+          <p class="set-desc">
+            {components.length} components, one job each. Nothing repeats.
+          </p>
           <button
             type="button"
-            class="comp-link comp-link-all"
+            class="set-all press"
             onclick={() => onNavigate('/docs')}
           >
             All components
             <span aria-hidden="true" class="comp-arrow">→</span>
           </button>
-        </li>
-      </ul>
+        </div>
+
+        <ul class="comp-grid">
+          {#each components as comp}
+            <li>
+              <button
+                type="button"
+                class="comp-link"
+                onclick={() => onNavigate(`/docs/${comp.slug}`)}
+              >
+                <span>{comp.name}</span>
+                <span aria-hidden="true" class="comp-arrow">→</span>
+              </button>
+            </li>
+          {/each}
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -387,65 +388,106 @@
 
   /* ── Set section ── */
   .set-inner {
-    padding: 6rem 1.5rem 8rem;
+    padding: 5.5rem 1.5rem 6rem;
   }
 
   @media (min-width: 640px) {
     .set-inner {
-      padding-top: 7rem;
+      padding: 7rem 2.5rem;
     }
   }
 
-  @media (min-width: 768px) {
-    .set-inner {
-      padding-bottom: 10rem;
-    }
+  .set-layout {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
   }
 
-  .set-lead {
-    margin: 0 auto;
-    max-width: 30ch;
-    text-align: center;
-    font-family: var(--font-display);
-    font-size: 26px;
-    line-height: 1.18;
-    letter-spacing: -0.01em;
-    text-wrap: balance;
-  }
-
-  @media (min-width: 640px) {
-    .set-lead {
-      font-size: 36px;
+  @media (min-width: 1024px) {
+    .set-layout {
+      grid-template-columns: minmax(0, 0.75fr) minmax(0, 2fr);
+      gap: 4rem;
     }
   }
 
   .set-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 1.06;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
     color: var(--foreground);
   }
 
+  @media (min-width: 640px) {
+    .set-title {
+      font-size: 42px;
+    }
+  }
+
   .set-desc {
+    margin: 0.9rem 0 0;
+    max-width: 28ch;
+    font-size: var(--text-lead);
+    line-height: 1.55;
+    text-wrap: pretty;
     color: var(--muted-foreground);
   }
 
-  .comp-list {
-    margin: 2.5rem auto 0;
+  .set-all {
+    margin-top: 1.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 9999px;
+    background: var(--surface);
+    padding: 0.5rem 0.95rem;
+    font-size: var(--text-body-sm);
+    font-weight: 500;
+    color: var(--foreground);
+    cursor: pointer;
+  }
+
+  .set-all:hover {
+    background: var(--muted);
+  }
+
+  .comp-grid {
+    margin: 0;
     padding: 0;
     list-style: none;
-    display: flex;
-    max-width: 52rem;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.5rem 1.25rem;
-    font-size: var(--text-body);
-    color: var(--muted-foreground);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .comp-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 2rem;
+    }
+  }
+
+  .comp-grid li {
+    border-bottom: 1px solid var(--border);
   }
 
   .comp-link {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     border: none;
     background: none;
-    padding: 0.15rem 0;
+    padding: 0.85rem 0;
+    text-align: left;
     cursor: pointer;
-    color: inherit;
+    font-size: var(--text-body);
+    color: var(--muted-foreground);
     transition: color 150ms var(--ease-out);
   }
 
@@ -453,20 +495,23 @@
     color: var(--foreground);
   }
 
-  .comp-link-all {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    color: var(--foreground);
-    font-weight: 500;
-  }
-
   .comp-arrow {
     display: inline-block;
     transition: transform 150ms var(--ease-out);
   }
 
-  .comp-link-all:hover .comp-arrow {
+  .comp-link .comp-arrow {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+
+  .comp-link:hover .comp-arrow,
+  .comp-link:focus-visible .comp-arrow {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .set-all:hover .comp-arrow {
     transform: translateX(3px);
   }
 
