@@ -651,7 +651,7 @@ as documented, and change the look only through props and CSS classes.`,
 <GlassCard live tint={0.7} blur={4}>
   <div style="padding: 1.25rem">
     <p style="margin: 0; font-size: 1.5rem; font-weight: 600">16°</p>
-    <p style="margin: 0.25rem 0 0; opacity: 0.65">Cloudy · Istanbul</p>
+    <p style="margin: 0.25rem 0 0; opacity: 0.65">Cloudy · Warsaw</p>
   </div>
 </GlassCard>`,
       },
