@@ -445,6 +445,11 @@
     color: var(--foreground);
   }
 
+  .action-btn :global(svg) {
+    display: block;
+    flex-shrink: 0;
+  }
+
   .blocks {
     display: flex;
     flex-direction: column;

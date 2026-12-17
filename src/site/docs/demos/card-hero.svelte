@@ -32,7 +32,7 @@
 
   <GlassCard live class="weather">
     <div>
-      <p class="city">Istanbul <Icon name="navigation" size={10} class="nav-icon" /></p>
+      <p class="city">Warsaw <Icon name="navigation" size={10} class="nav-icon" /></p>
       <p class="temp">16°</p>
     </div>
     <div class="weather-foot">
