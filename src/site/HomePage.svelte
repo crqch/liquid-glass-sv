@@ -17,6 +17,16 @@
     onNavigate: (to: string) => void
   } = $props()
 
+  const FEATURED = new Set([
+    'button',
+    'tabs',
+    'slide-to-confirm',
+    'card',
+    'range-slider',
+    'accordion',
+  ])
+  const featured = $derived(components.filter((comp) => FEATURED.has(comp.slug)))
+
   let slideHost = $state<HTMLDivElement | null>(null)
 
   $effect(() => {
@@ -172,20 +182,20 @@
         <div class="set-head">
           <h2 class="set-title">The components.</h2>
           <p class="set-desc">
-            {components.length} components, one job each. Nothing repeats.
+            One job each. Nothing repeats.
           </p>
           <button
             type="button"
             class="set-all press"
             onclick={() => onNavigate('/docs')}
           >
-            All components
+            All {components.length} components
             <span aria-hidden="true" class="comp-arrow">→</span>
           </button>
         </div>
 
         <ul class="comp-grid">
-          {#each components as comp}
+          {#each featured as comp}
             <li>
               <button
                 type="button"
@@ -464,10 +474,9 @@
     column-gap: 1.5rem;
   }
 
-  @media (min-width: 768px) {
+  @media (min-width: 640px) {
     .comp-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: 2rem;
+      column-gap: 2.5rem;
     }
   }
 
