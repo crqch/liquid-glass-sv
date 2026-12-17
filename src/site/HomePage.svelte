@@ -415,8 +415,8 @@
 
   @media (min-width: 1024px) {
     .set-layout {
-      grid-template-columns: minmax(0, 0.75fr) minmax(0, 2fr);
-      gap: 4rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: clamp(3rem, 5vw, 5rem);
     }
   }
 
@@ -433,13 +433,13 @@
 
   @media (min-width: 640px) {
     .set-title {
-      font-size: 42px;
+      font-size: clamp(32px, 3vw, 42px);
     }
   }
 
   .set-desc {
     margin: 0.9rem 0 0;
-    max-width: 28ch;
+    max-width: 32ch;
     font-size: var(--text-lead);
     line-height: 1.55;
     text-wrap: pretty;
