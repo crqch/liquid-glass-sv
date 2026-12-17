@@ -1485,7 +1485,7 @@ as documented, and change the look only through props and CSS classes.`,
       {
         type: 'when',
         use: [
-          'A short list of sections that each hold a little content: FAQs, settings groups, pillars.',
+          'A short list of sections that each hold a little content: FAQs, settings groups, feature lists.',
           'A vertical browser where one card is open at a time.',
         ],
         avoid: [

@@ -2,14 +2,14 @@
   import { GlassAccordion, type GlassAccordionItem } from '../../../lib/index'
 
   const items: GlassAccordionItem[] = [
-    { value: 'shahada', title: 'Shahada', content: 'The testimony that there is no god but Allah, and that Muhammad is His messenger.' },
-    { value: 'salah', title: 'Salah', content: 'Five prayers a day, at dawn, noon, afternoon, sunset and night, facing the Kaaba.' },
-    { value: 'zakat', title: 'Zakat', content: 'One fortieth of the savings held for a year, given to those in need.' },
-    { value: 'sawm', title: 'Sawm', content: 'The fast of Ramadan: no food or drink from dawn until sunset, for a month.' },
-    { value: 'hajj', title: 'Hajj', content: 'The pilgrimage to Mecca, once in a lifetime for those who are able to make it.' },
+    { value: 'overview', title: 'Overview', content: 'Every glass surface shares one WebGL2 context, so many components stay light on the page.' },
+    { value: 'installation', title: 'Installation', content: 'Add the package to a Svelte 5 project and import components from the package root.' },
+    { value: 'theming', title: 'Theming', content: 'Colours, radii and motion are driven by CSS custom properties.' },
+    { value: 'accessibility', title: 'Accessibility', content: 'Each item is a real button with aria-expanded and full keyboard support.' },
+    { value: 'performance', title: 'Performance', content: 'Surfaces only redraw while something behind them moves.' },
   ]
 
-  let open = $state<string | string[] | null>('shahada')
+  let open = $state<string | string[] | null>('overview')
 </script>
 
 <div class="demo">
