@@ -722,9 +722,9 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
   canvas.style.transform = flipX || flipY ? `scale(${flipX ? -1 : 1}, ${flipY ? -1 : 1})` : ''
   renderer.clear()
 
-  /** What is still ahead of the wave, as a polygon of the screen (moved by dx, dy for a layer that is not at its corner): the screen, with a hole a little behind the front. */
+  /** What is still ahead of the wave, as a polygon of the screen (moved by dx, dy for a layer that is not at its corner): the screen, with a hole at the front. */
   const ahead = (dx = 0, dy = 0) => {
-    const l = front.radius - COVER_ZONE
+    const l = front.radius
     if (l <= 0) return 'none'
     const points: string[] = []
     const add = (x: number, y: number) => points.push(`${(x - dx).toFixed(1)}px ${(y - dy).toFixed(1)}px`)
@@ -938,7 +938,7 @@ function turnBehindWave({ point, keep, under, span, above, work, change, S, from
       dots.count = count
       renderer.setSize(vw, vh)
       renderer.setBlur(style.blur)
-      renderer.render(front, style, rimLumps(p * total, vw, vh, 0, style.rimPulse), dots, { floor: 0, gain: 1, round: true, same: !two, release: two ? release : 0 })
+      renderer.render(front, style, rimLumps(p * total, vw, vh, 0, style.rimPulse), dots, { floor: 0, gain: 1, round: true, same: !two, release: two ? release : 0, frontOnly: two })
     }
     now = { gather, haze }
     lean?.lean(gather, haze)

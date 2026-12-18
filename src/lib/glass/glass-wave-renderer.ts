@@ -1,7 +1,7 @@
 // glass-wave-renderer — the WebGL2 renderer of the wave that Sweep turns a page behind: the lens, the progressive blur, the colour on the front and on the edges, the particles.
 //
 // Not ours: taken whole from Distortion Waves 0.1.0 by Jakub Antalik (libraries.dev/waves),
-// github.com/Jakubantalik/Libraries.dev, packages/distortion-waves/src/renderer.ts. Changed: the formatting, one option of ours, `release` (uRelease in the shader, marked there), and three squares that go through abs() first (pow() of a negative base is undefined in GLSL; the value is the same).
+// github.com/Jakubantalik/Libraries.dev, packages/distortion-waves/src/renderer.ts. Changed: the formatting, two options of ours, `release` and `frontOnly` (uRelease and uFrontOnly in the shader, marked there), and three squares that go through abs() first (pow() of a negative base is undefined in GLSL; the value is the same).
 // It is driven by glass-sweep.ts (a page that turns behind the wave).
 // COPY THIS FILE VERBATIM, this notice included.
 //
@@ -95,6 +95,7 @@ uniform int uLens;
 uniform int uLive;
 uniform int uSame;
 uniform int uRound;
+uniform int uFrontOnly;
 uniform float uFloor;
 uniform float uRelease;
 uniform float uAmplitude;
@@ -310,17 +311,22 @@ void main() {
   // effect can be seen, so the hand-over to the page has no seam.
   float own = uFloor;
   if (own < 1.0) {
+    // (Ours, for the page turn: only the front bends the old page; behind it the revealed page
+    // stays crisp, so no blurred copy of the new frame trails the glint.)
+    float front = uFrontOnly == 1 ? smoothstep(0.0, 16.0, w.d) : 1.0;
     float moved = max(smoothstep(0.03, 0.4, length(s - p)), smoothstep(0.03, 0.4, length(split)));
-    own = max(own, max(moved, smoothstep(0.0, 0.6, radius)));
+    own = max(own, max(moved, smoothstep(0.0, 0.6, radius)) * front);
     // (Ours, for a whole page: behind the front the page itself is the revealed screen already, so
     // the canvas lets go of it uRelease points behind the front. 0: it keeps all of it, as the package does.)
     float kept = uRelease > 0.0 ? smoothstep(-uRelease - 40.0, -uRelease, w.d) : 1.0;
-    if (uSame == 0 && uContent == 1) own = max(own, (1.0 - smoothstep(0.9, 1.0, cover)) * kept);
+    if (uSame == 0 && uContent == 1) own = max(own, (1.0 - smoothstep(0.9, 1.0, cover)) * kept * front);
   }
 
   vec3 col = vec3(0.0);
   if (own > 0.0) {
     if (uSame == 1) {
+      col = lensed(0, s, split, tn, tf);
+    } else if (uFrontOnly == 1) {
       col = lensed(0, s, split, tn, tf);
     } else {
       bool showRevealed = uRevealed == 1 && w.d <= coverZone + 6.0 && cover < 1.0;
@@ -506,6 +512,9 @@ export interface FrameOptions {
   /** Ours: how far behind the front the canvas lets go of the revealed screen, in points (the
       page under it is that screen already). Default 0: it keeps all of it. */
   release?: number
+  /** Ours: only the front bends/blurs the old page; behind it the revealed page stays crisp (the
+      glint alone runs over it), so no blurred copy of the new frame trails the glint. */
+  frontOnly?: boolean
 }
 
 /** Near copy's blur radius, pt, as the SwiftUI stage's. */
@@ -860,6 +869,7 @@ export class WaveRenderer {
     gl.uniform1i(m.loc('uLens'), acting || gravity > 0 ? 1 : 0)
     gl.uniform1i(m.loc('uSame'), options.same || revealed === content ? 1 : 0)
     gl.uniform1i(m.loc('uRound'), options.round ? 1 : 0)
+    gl.uniform1i(m.loc('uFrontOnly'), options.frontOnly ? 1 : 0)
     gl.uniform1f(m.loc('uFloor'), Math.min(Math.max(options.floor ?? (this.alpha ? 0 : 1), 0), 1))
     gl.uniform1f(m.loc('uRelease'), Math.max(options.release ?? 0, 0))
     gl.uniform1f(m.loc('uAmplitude'), style.amplitude)
